@@ -1,117 +1,139 @@
-# Final Project
+# 🐔 Escape Dungeon
 
--   [ ] Read the [project requirements](https://vikramsinghmtl.github.io/420-5P6-Game-Programming/project/requirements).
--   [ ] Replace the sample proposal below with the one for your game idea.
--   [ ] Get the proposal greenlit by Vik.
--   [ ] Place any assets in `assets/` and remember to update `src/config.json`.
--   [ ] Decide on a height and width inside `src/globals.js`. The height and width will most likely be determined based on the size of the assets you find.
--   [ ] Start building the individual components of your game, constantly referring to the proposal you wrote to keep yourself on track.
--   [ ] Good luck, you got this!
+> **This project was developed for the Game Programming course at John Abbott College.**  
+>> By Elsana Kanybek and Joseph Lehman  
+
+
+## ✒️ **Description**  
+In this challenging and whimsical top-down action-adventure game, the player’s goal is to navigate through 3 rooms (each representing a level) and safely escort a chicken to the end door to win. The chicken is not only an adorable companion but also vital to survival—its death results in the player’s immediate failure. Carrying the chicken adds an extra layer of difficulty, as the player is unable to use their sword to defend against enemies.
+
+Each level is filled with obstacles like flowers, wooden structures, and houses that block the player’s path, forcing them to plan their route. Enemies such as wandering slimes and cunning skeletons create additional hazards: slimes move randomly, while skeletons actively pursue the player.  
+
+Scattered across the map are power-ups, including mushrooms that restore health and treasure chests containing carrots that increase the player’s strength. However, when carrying the chicken, the player becomes vulnerable and must rely on timing and strategy to survive. This game combines action, strategy, and humor, challenging players to protect their feathery friend under pressure.
 
 ---
 
-# Sample Proposal - Pokémon the Trading Card Game
+## 🕹️ **Gameplay**  
+The player begins each level in a room with two doors: an entrance and an exit. Alongside the player is a chicken with three lives that moves unpredictably. The objective is to reach the exit while carrying the chicken, avoiding obstacles and enemies.  
 
-> [!note]
-> This was taken from a project I did in university so the scope is **much** larger than what I'm expecting from you in terms of number of features!
+### **Key Mechanics**  
 
-## ✒️ Description
+#### 🗺️ **Navigation**  
+- Maneuver through obstacles like flowers, wooden barriers, and houses to reach the goal.  
+- The chicken moves randomly, adding unpredictability to the gameplay.  
 
-In this turn-based battle card game, players assume the role of a Pokémon trainer and use their Pokémon to battle their opponent's Pokémon. Players play Pokémon to the field and attack their opponent's Pokémon. A Pokémon that has sustained enough damage is Knocked Out, and the player who knocked it out draws a Prize card. There are usually six Prize cards, and the primary win condition is to draw all of them. Other ways to win are by knocking out all the Pokémon the opponent has on the field so that the opponent has none left, or if at the beginning of their opponent's turn there are no cards left to draw in the opponent's deck.
+#### 👾 **Enemies**  
+- **Slimes**: Move randomly across the map and pose a general threat.  
+- **Skeletons**: Actively track the player’s position to chase and attack.  
 
-## 🕹️ Gameplay
+#### ⚔️ **Combat**  
+- Players can use a sword to attack enemies when not carrying the chicken.  
+- Carrying the chicken disables the player’s ability to attack, requiring stealth and evasion.  
 
-Players begin by having one player select heads or tails, and the other flips a coin; the winner of the coin flip will decide who goes first or second. The player going first cannot attack their first turn, unless the card says otherwise. (Dice may be used in place of coins, with even numbers representing heads and odd numbers representing tails). Players then shuffle their decks and draw seven cards, then play one Basic Pokémon onto the field. This Pokémon is known as the Active Pokémon and is usually the one that attacks and receives damage. If a player does not have any Basic Pokémon, they must shuffle and draw a new hand, and the opponent may draw one additional card. Once both players have at least one Basic Pokémon, they can play up to five more Basic Pokémon onto their "Bench" (representing the maximum-carry limit of six from the video games). Players then take the top six cards of their deck and place them to the side as Prize Cards. Play then begins with the player who won the coin flip.
+#### 🍄 **Power-ups**  
+- **Mushrooms**: Restore or increase the player’s health.  
+- **Carrots**: Found in treasure chests, boost the player’s strength to deal more damage.  
 
-Play alternates between players who may take several actions during their turn, including playing new Basic Pokémon, evolving their Pokémon, playing Trainer cards and Energy cards, and using Pokémon Abilities. A player may also retreat their Active Pokémon, switching the Active Pokémon with one on the Bench. At the end of their turn, a player may use one of their Active Pokémon's attacks, provided the prerequisite amount and types of Energy are attached to that Pokémon. Effects from that attack are then activated and damage may be placed on the Defending Pokémon; some attacks simply have effects but do not do damage. Damage may be modified depending on whether the defender has a weakness or a resistance to the attacker's Pokémon type. If the final damage exceeds the defending Pokémon's HP, it is Knocked Out, and the active player takes a prize card and ends their turn.
+#### 🏆 **Victory/Failure Conditions**  
+- **Victory**: Successfully reach the exit door while carrying the chicken.  
+- **Failure**: The level ends if either the chicken or the player dies.  
 
-This implementation of _Pokémon the Trading Card Game_ is a single player experience with an AI. The game is played primarily with the mouse to interact with the cards and general GUI. The players can optionally hit `M` on their keyboard to mute all game sounds.
+---
 
-## 📃 Requirements
+## 📃 **Requirements**  
 
-> [!note]
-> This was a web project so that's why you'll see requirements about logging in and uploading data which for you is irrelevant. Focus more on the requirements describing actions taken for gameplay.
+### **General**  
+- The system shall start the player in a room with an entrance door and an exit door.  
+- The system shall add a chicken with three lives near the player.  
 
-1. The user shall register to be able to login.
-2. The user shall login to be able to play a game.
-3. The user shall upload a valid deck file.
-4. The user shall upload a valid cards file.
-5. The user shall upload a valid abilities file.
-6. The user shall select which deck they will use in the game.
-7. The user shall select which deck the AI will use in the game.
-8. The system shall "flip a coin" to decide which player goes first.
-9. The system shall shuffle the user's deck.
-10. The system shall draw the top 7 cards from the user's deck.
-11. If the user does not have a Basic Pokémon in their hand the system shall "mulligan" until they do.
-12. Upon each mulligan, the AI shall draw a card.
-13. The user shall put one of their Basic Pokémon face down as their Active Pokémon.
-14. The user shall put up to 5 more Basic Pokémon face down on their Bench.
-15. Upon a new turn, the system shall draw a card from the deck of the current player.
-16. Upon a new turn, the system shall place the drawn card in the hand of the current player.
-17. The user shall put (up to 5 total) Basic Pokémon cards from their hand onto their Bench.
-18. The user shall Evolve their Pokémon as many times as they choose.
-19. The user shall attach an Energy card from their hand to one of their Pokémon once per turn.
-20. The user shall play Trainer cards (as many as they want, but only one Supporter card and one Stadium card per turn).
-21. The user shall Retreat their Active Pokémon once per turn.
-22. The user shall use as many Abilities as they choose.
-23. The user shall attack the opponent's Active Pokémon.
-24. After a player attacks, the system shall end their turn and start their opponent's turn.
-25. The system shall execute any "special conditions" after a turn is over.
-26. The user shall pick a Victory Card when the opposing Active Pokémon dies.
+### **Gameplay Setup**  
+- The system shall place obstacles (e.g., flowers, wooden barriers, houses) on the map.  
+- The system shall place slimes and skeletons on the map.  
+- The system shall allow the player to pick up and drop the chicken.  
+- The system shall disable the player’s ability to attack when carrying the chicken.  
 
-### 🤖 State Diagram
+### **Player Actions**  
+- The player shall be able to move in four directions.  
+- The player shall be able to pick up the chicken by interacting with it.  
+- The player shall be able to drop the chicken at will.  
+- The player shall use their sword to attack enemies when not carrying the chicken.  
 
-> [!note]
-> Remember that you'll need diagrams for not only game states but entity states as well.
+### **Enemies**  
+- Slimes shall move randomly across the map.  
+- Skeletons shall track the player's x, y position to move closer.  
+- Enemies shall deal damage to the player upon contact.  
+- The player shall lose health upon taking damage, resulting in death if it reaches zero.  
 
-![State Diagram](./assets/images/StateDiagram.png)
+### **Power-ups**  
+- The system shall spawn mushrooms on the map to restore or increase health.  
+- The system shall spawn a chest containing a carrot to increase the player’s strength.  
 
-### 🗺️ Class Diagram
+### **Obstacles**  
+- Obstacles shall block player movement, requiring alternate paths.  
 
-![Class Diagram](./assets/images/ClassDiagram.png)
+### **Winning and Losing**  
+- The system shall progress the player to the next level upon reaching the exit door with the chicken.  
+- The system shall end the game if the chicken’s lives reach zero.  
+- The system shall end the game if the player’s health reaches zero.  
 
-### 🧵 Wireframes
+### **Additional Features**  
+- The system shall display the player’s health, chicken lives. 
 
-> [!note]
-> Your wireframes don't have to be super polished. They can even be black/white and hand drawn. I'm just looking for a rough idea about what you're visualizing.
+---
 
-![Main Menu](./assets/images/Main-Menu.png)
+## 🤖 **State Diagram**  
 
--   _Let's Play_ will navigate to the main game.
--   _Upload Cards_ will navigation to the forms for uploading and parsing the data files for the game.
--   _Change Log_ will navigate the user to a page with a list of features/changes that have been implemented throughout the development of the game.
+> **Note**: Diagrams for both game states and entity states are required.  
 
-![Game Board](./assets/images/Game-Board.png)
+![State Diagram](./assets/images/StateDiagram.png)  
 
-We want to keep the GUI as simple and clear as possible by having cards with relevant images to act as a way for the user to intuitively navigate the game. We want to implement a layout that would look like as if one were playing a match of the Pokémon Trading Card Game with physical cards in real life. Clicking on any of the cards will reveal that card's details to the player.
+---
 
-### 🎨 Assets
+## 🗺️ **Class Diagram**  
 
-We used [app.diagrams.net](https://app.diagrams.net/) to create the wireframes. Wireframes are the equivalent to the skeleton of a web app since they are used to describe the functionality of the product and the users experience.
+![Class Diagram](./assets/images/ClassDiagram.png)  
 
-We plan on following trends already found in other trading card video games, such as Pokémon Trading Card Game Online, Hearthstone, Magic the Gathering Arena, and Gwent.
+---
 
-The GUI will be kept simple and playful, as to make sure the game is easy to understand what each component does and is, as well as light hearted to keep to the Pokémon theme.
+## 🧵 **Wireframes**  
 
-#### 🖼️ Images
+> **Note**: Wireframes can be simple sketches and don’t need to be polished.  
 
--   Most images will be used from the well known community driven wikipedia site, [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Main_Page).
--   Especially their [Trading Card Game section](<https://bulbapedia.bulbagarden.net/wiki/Full_Art_card_(TCG)>).
+### **Main Menu**  
+![Main Menu](./assets/images/Main-Menu.png)  
 
-#### ✏️ Fonts
+- _Let’s Play_ starts the main game.  
+- _Settings_ lets users adjust audio, difficulty, and controls.  
+- _Exit_ closes the application.  
 
-For fonts, a simple sans-serif like Roboto will look quite nice. It's a font that is legible, light on storage size, and fun to keep with the theme we're going for. We also used a more cartoonish Pokemon font for the title screen.
+### **Game Map**  
+![Game Board](./assets/images/Game-Board.png)  
 
--   [Pokemon](https://www.dafont.com/pokemon.font)
--   [Roboto](https://fonts.google.com/specimen/Roboto)
+The GUI is clean and simple to keep the focus on gameplay. Visual cues and intuitive design make navigating the game easy for players.
 
-#### 🔊 Sounds
+---
 
-All sounds were taken from [freesound.org](https://freesound.org) for the actions pertaining to cards.
+## 🎨 **Assets**  
 
--   [Shuffle cards](https://freesound.org/people/VKProduktion/sounds/217502/)
--   [Flip card](https://freesound.org/people/Splashdust/sounds/84322/)
+### **Wireframe Tools**  
+We used [app.diagrams.net](https://app.diagrams.net/) for wireframes. These mockups outline the game’s design and flow.  
 
-### 📚 References
+### **Visual Design**  
+The GUI is simple and playful, drawing inspiration from classic games like *The Legend of Zelda* and *Stardew Valley*.  
 
--   [Pokemon Rulebook](http://assets.pokemon.com/assets/cms2/pdf/trading-card-game/rulebook/xy8-rulebook-en.pdf)
+### **Fonts**  
+- **[Roboto](https://fonts.google.com/specimen/Roboto)**: A clean, lightweight font for general UI.  
+- **[Chubby Chicken Font](https://www.dafont.com)**: For playful titles and menus.  
+
+### **Sounds**  
+- All sound effects were sourced from [Freesound](https://freesound.org):  
+  - **Chicken cluck**: [Chicken Effect](https://freesound.org).  
+  - **Enemy attack**: [Enemy Effect](https://freesound.org).  
+
+---
+
+## 📚 **References**  
+- Design inspiration from *The Legend of Zelda* series.  
+- Asset sources from [Freesound.org](https://freesound.org).  
+- Development tools: Visual Studio Code.
+- Programming language: JavaScript
