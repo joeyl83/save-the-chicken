@@ -85,7 +85,9 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 
 > **Note**: Diagrams for both game states and entity states are required.  
 
-![State Diagram](./assets/images/StateDiagram.png)  
+![State Diagram](./assets/images/GameStateDiagram.png)  
+
+![State Diagram](./assets/images/PlayerStateDiagram.png)  
 
 ---
 
