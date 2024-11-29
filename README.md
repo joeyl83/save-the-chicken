@@ -111,9 +111,9 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 - _Exit_ closes the application.  
 
 ### **Game Map**  
-![Game Board](./assets/images/Game-Board.png)  
+![Game Board](./assets/images/GameMap.jpg)  
 
-The GUI is clean and simple to keep the focus on gameplay. Visual cues and intuitive design make navigating the game easy for players.
+The GUI is clean and simple to keep the focus on gameplay.
 
 ---
 
