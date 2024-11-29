@@ -1,4 +1,4 @@
-# 🐔 Escape Dungeon
+# 🐔 Save The Chicken
 
 > **This project was developed for the Game Programming course at John Abbott College.**  
 >> By Elsana Kanybek and Joseph Lehman  
