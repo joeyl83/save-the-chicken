@@ -89,6 +89,8 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 
 ![State Diagram](./assets/images/PlayerStateDiagram.png)  
 
+![State Diagram](./assets/images/BotEntityStateDiagram.png)  
+
 ---
 
 ## 🗺️ **Class Diagram**  
