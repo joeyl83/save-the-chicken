@@ -30,6 +30,9 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 - Players can use a sword to attack enemies when not carrying the chicken.  
 - Carrying the chicken disables the player’s ability to attack, requiring stealth and evasion.  
 
+#### 📺 **User Interface**  
+- All entities have health bars with color to display how much health is remaining.
+
 #### 🍄 **Power-ups**  
 - **Mushrooms**: Restore or increase the player’s health.  
 - **Carrots**: Found in treasure chests, boost the player’s strength to deal more damage.  
@@ -51,6 +54,7 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 - The system shall place slimes and skeletons on the map.  
 - The system shall allow the player to pick up and drop the chicken.  
 - The system shall disable the player’s ability to attack when carrying the chicken.  
+- The system shall display a health bar above all entities.
 
 ### **Player Actions**  
 - The player shall be able to move in four directions.  
