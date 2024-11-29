@@ -101,14 +101,10 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 
 ## 🧵 **Wireframes**  
 
-> **Note**: Wireframes can be simple sketches and don’t need to be polished.  
-
 ### **Main Menu**  
-![Main Menu](./assets/images/Main-Menu.png)  
+![Main Menu](./assets/images/MainMenu.jpg)  
 
-- _Let’s Play_ starts the main game.  
-- _Settings_ lets users adjust audio, difficulty, and controls.  
-- _Exit_ closes the application.  
+- _Let’s Start_ the game.
 
 ### **Game Map**  
 ![Game Board](./assets/images/GameMap.jpg)  
