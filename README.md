@@ -1,4 +1,4 @@
-# 🐔 Escape Dungeon
+# 🐔 Save The Chicken
 
 > **This project was developed for the Game Programming course at John Abbott College.**  
 >> By Elsana Kanybek and Joseph Lehman  
@@ -125,9 +125,12 @@ We used [app.diagrams.net](https://app.diagrams.net/) for wireframes. These mock
 ### **Visual Design**  
 The GUI is simple and playful, drawing inspiration from classic games like *The Legend of Zelda* and *Stardew Valley*.  
 
+### **Sprites**  
+- **[Cute Fantasy RPG](https://kenmi-art.itch.io/cute-fantasy-rpg)**: Beautiful sprites for the UI.  
+
 ### **Fonts**  
 - **[Roboto](https://fonts.google.com/specimen/Roboto)**: A clean, lightweight font for general UI.  
-- **[Chubby Chicken Font](https://www.dafont.com)**: For playful titles and menus.  
+- **[Chubby Chicken Font](https://www.dafont.com)**: For playful titles and menus.
 
 ### **Sounds**  
 - All sound effects were sourced from [Freesound](https://freesound.org):  
