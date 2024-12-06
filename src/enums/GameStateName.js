@@ -3,6 +3,7 @@ const GameStateName = {
 	Play: 'play',
 	TitleScreen: 'title-screen',
 	Transition: 'transition',
+	Victory: 'victory',
 };
 
 export default GameStateName;

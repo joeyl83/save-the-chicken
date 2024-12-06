@@ -1,20 +1,20 @@
 import GameEntity from './GameEntity.js';
-import { context, DEBUG, images, sounds, timer } from '../globals.js';
+import { context, images, sounds, timer } from '../globals.js';
 import StateMachine from '../../lib/StateMachine.js';
-import PlayerWalkingState from '../states/entity/player/PlayerWalkingState.js';
-import PlayerSwordSwingingState from '../states/entity/player/PlayerSwordSwingingState.js';
-import PlayerIdlingState from '../states/entity/player/PlayerIdlingState.js';
-import PlayerLiftingState from '../states/entity/player/PlayerLiftingState.js';
-import PlayerStateName from '../enums/PlayerStateName.js';
-import PlayerCarryingIdlingState from '../states/entity/player/PlayingCarryingIdlingState.js';
-import PlayerCarryingState from '../states/entity/player/PlayerCarryingState.js';
-import PlayerThrowingState from '../states/entity/player/PlayerThrowingState.js';
+import PlayerWalkingState from './../states/player/PlayerWalkingState.js';
+import PlayerSwordSwingingState from './../states/player/PlayerSwordSwingingState.js';
+import PlayerIdlingState from '../states/player/PlayerIdlingState.js';
+import PlayerLiftingState from '../states/player/PlayerLiftingState.js';
+import PlayerCarryingIdlingState from '../states/player/PlayingCarryingIdlingState.js';
+import PlayerCarryingState from '../states/player/PlayerCarryingState.js';
+import PlayerThrowingState from '../states/player/PlayerThrowingState.js';
 import Hitbox from '../../lib/Hitbox.js';
 import ImageName from '../enums/ImageName.js';
 import Sprite from '../../lib/Sprite.js';
 import Room from '../objects/Room.js';
 import Direction from '../enums/Direction.js';
 import SoundName from '../enums/SoundName.js';
+import PlayerStateName from '../enums/PlayerStateName.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16;
@@ -110,9 +110,9 @@ export default class Player extends GameEntity {
 
 		context.restore();
 
-		if (DEBUG) {
-			this.swordHitbox.render(context);
-		}
+		// if (DEBUG) {
+		// 	this.swordHitbox.render(context);
+		// }
 	}
 
 	reset() {
@@ -124,7 +124,7 @@ export default class Player extends GameEntity {
 		this.alpha = 1;
 		this.invulnerabilityTimer?.clear();
 		this.direction = Direction.Down;
-		this.stateMachine.change(PlayerStateName.Idle);
+		this.stateMachine.change(PlayerStateName.Idle); 
 	}
 
 	initializeStateMachine() {
