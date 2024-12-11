@@ -6,7 +6,7 @@ import {
 	CANVAS_HEIGHT,
 	CANVAS_WIDTH,
 	context,
-	debug,
+	//debug,
 	timer,
 } from '../globals.js';
 import Room from './Room.js';

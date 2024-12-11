@@ -1,15 +1,15 @@
-import Animation from '../../../../lib/Animation.js';
+import Animation from '../../../lib/Animation.js';
 import {
-	didSucceedChance,
+	didSucceedPercentChance,
 	getRandomPositiveInteger,
 	pickRandomElement,
 } from '../../../../lib/Random.js';
 import State from '../../../../lib/State.js';
-import Enemy from '../../../entities/enemies/Enemy.js';
-import Direction from '../../../enums/Direction.js';
-import EnemyStateName from '../../../enums/EnemyStateName.js';
-import { timer } from '../../../globals.js';
-import Room from '../../../objects/Room.js';
+import Enemy from '../../entities/Enemies/Enemy.js';
+import Direction from '../../enums/Direction.js';
+import EnemyStateName from '../../enums/EnemyStateName.js';
+import { timer } from '../../globals.js';
+import Room from '../../objects/Room.js';
 
 export default class BotEntityWalkingState extends State {
 	static IDLE_CHANCE = 0.5;

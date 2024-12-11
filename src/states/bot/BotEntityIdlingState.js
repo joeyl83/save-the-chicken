@@ -1,9 +1,9 @@
 import Animation from '../../../../lib/Animation.js';
 import { getRandomPositiveInteger } from '../../../../lib/Random.js';
 import State from '../../../../lib/State.js';
-import Enemy from '../../../entities/enemies/Enemy.js';
-import EnemyStateName from '../../../enums/EnemyStateName.js';
-import { timer } from '../../../globals.js';
+import Enemy from '../../entities/Enemies/Enemy.js';
+import EnemyStateName from '../../enums/EnemyStateName.js';
+import { timer } from '../../globals.js';
 
 export default class BotEntityIdlingState extends State {
 	static MOVE_DURATION_MIN = 2;

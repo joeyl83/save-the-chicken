@@ -1,11 +1,11 @@
 import Animation from '../../../../lib/Animation.js';
 import Input from '../../../../lib/Input.js';
 import State from '../../../../lib/State.js';
-import Player from '../../../entities/Player.js';
-import Direction from '../../../enums/Direction.js';
-import PlayerStateName from '../../../enums/PlayerStateName.js';
-import { input } from '../../../globals.js';
-import Room from '../../../objects/Room.js';
+import Player from '../../entities/Player.js';
+import Direction from '../../enums/Direction.js';
+import PlayerStateName from '../../enums/PlayerStateName.js';
+import { input } from '../../globals.js';
+import Room from '../../objects/Room.js';
 
 export default class PlayerWalkingState extends State {
 	/**

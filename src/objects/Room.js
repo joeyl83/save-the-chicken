@@ -10,11 +10,11 @@ import Direction from '../enums/Direction.js';
 import EnemyType from '../enums/EnemyType.js';
 import ImageName from '../enums/ImageName.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, images } from '../globals.js';
-import Doorway from './Doorway.js';
-import Switch from './Switch.js';
+//import Doorway from './Doorway.js';
+//import Switch from './Switch.js';
 import Tile from './Tile.js';
-import Heart from './Heart.js';
-import Pot from './Pot.js';
+//import Heart from './Heart.js';
+//import Pot from './Pot.js';
 
 export default class Room {
 	static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;

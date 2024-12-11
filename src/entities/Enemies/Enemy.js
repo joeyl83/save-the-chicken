@@ -5,8 +5,8 @@ import SoundName from '../../enums/SoundName.js';
 import { sounds } from '../../globals.js';
 import Room from '../../objects/Room.js';
 import Tile from '../../objects/Tile.js';
-import EnemyIdlingState from '../../states/entity/enemy/EnemyIdlingState.js';
-import EnemyWalkingState from '../../states/entity/enemy/EnemyWalkingState.js';
+import BotEntityIdlingState from '../../states/bot/BotEntityIdlingState.js';
+import BotEntityWalkingState from '../../states/bot/BotEntityWalkingState.js';
 import GameEntity from '../GameEntity.js';
 
 export default class Enemy extends GameEntity {
