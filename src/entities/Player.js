@@ -40,26 +40,26 @@ export default class Player extends GameEntity {
 	constructor() {
 		super();
 
-		this.walkingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerWalk),
-			Player.WALKING_SPRITE_WIDTH,
-			Player.WALKING_SPRITE_HEIGHT
-		);
-		this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerSword),
-			Player.SWORD_SWINGING_SPRITE_WIDTH,
-			Player.SWORD_SWINGING_SPRITE_HEIGHT
-		);
-		this.liftingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerLift),
-			Player.LIFTING_SPRITE_WIDTH,
-			Player.LIFTING_SPRITE_HEIGHT
-		);
-		this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.PlayerCarry),
-			Player.CARRYING_SPRITE_WIDTH,
-			Player.CARRYING_SPRITE_HEIGHT
-		)
+		// this.walkingSprites = Sprite.generateSpritesFromSpriteSheet(
+		// 	images.get(ImageName.PlayerWalk),
+		// 	Player.WALKING_SPRITE_WIDTH,
+		// 	Player.WALKING_SPRITE_HEIGHT
+		// );
+		// this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
+		// 	images.get(ImageName.PlayerSword),
+		// 	Player.SWORD_SWINGING_SPRITE_WIDTH,
+		// 	Player.SWORD_SWINGING_SPRITE_HEIGHT
+		// );
+		// this.liftingSprites = Sprite.generateSpritesFromSpriteSheet(
+		// 	images.get(ImageName.PlayerLift),
+		// 	Player.LIFTING_SPRITE_WIDTH,
+		// 	Player.LIFTING_SPRITE_HEIGHT
+		// );
+		// this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
+		// 	images.get(ImageName.PlayerCarry),
+		// 	Player.CARRYING_SPRITE_WIDTH,
+		// 	Player.CARRYING_SPRITE_HEIGHT
+		// )
 
 		this.sprites = this.walkingSprites;
 

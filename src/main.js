@@ -51,11 +51,11 @@ sounds.load(soundDefinitions);
 stateMachine.add(GameStateName.Transition, new TransitionState());
 stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
-stateMachine.add(GameStateName.Play, new PlayState());
+//stateMachine.add(GameStateName.Play, new PlayState());
 stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
 
 
-stateMachine.change(GameStateName.Play);
+stateMachine.change(GameStateName.TitleScreen);
 
 const game = new Game(
 	stateMachine,
