@@ -40,19 +40,41 @@ export default class TitleScreenState extends State {
 			});
 		}
 	}
-
+	
 	render() {
 		images.render(ImageName.Background, 0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+	
+		const text = 'Save the Chicken';
+		const centerX = CANVAS_WIDTH / 2;
+		const centerY = CANVAS_HEIGHT / 2.5 + 110;
+		const radius = 190; // Radius of the arc
+		const angleStep = Math.PI / text.length;
+		const startAngle = -Math.PI / 2 - (angleStep * text.length) / 2;
+	
 		context.font = '60px Save the Chicken';
 		context.fillStyle = 'white';
 		context.textBaseline = 'middle';
 		context.textAlign = 'center';
-		context.fillText('Chicken is the legend', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
+	
+		for (let i = 0; i < text.length; i++) {
+			const char = text[i];
+			const angle = startAngle + i * angleStep;
+	
+			const x = centerX + radius * Math.cos(angle);
+			const y = centerY + radius * Math.sin(angle);
+	
+			context.save();
+			context.translate(x, y);
+			context.rotate(angle + Math.PI / 2);
+			context.fillText(char, 0, 0);
+			context.restore();
+		}
+	
 		context.font = '30px Save the Chicken';
 		context.fillText(
 			'press enter to begin',
 			CANVAS_WIDTH / 2,
-			CANVAS_HEIGHT - 40
+			CANVAS_HEIGHT - 90
 		);
 	}
 }

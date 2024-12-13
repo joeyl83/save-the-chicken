@@ -14,8 +14,8 @@ const assetDefinition = await fetch('./config/config.json').then((response) =>
 );
 
 // Replace these values according to how big you want your canvas.
-export const CANVAS_WIDTH = 384;
-export const CANVAS_HEIGHT = 208;
+export const CANVAS_WIDTH = 1280;
+export const CANVAS_HEIGHT = 720;
 
 const resizeCanvas = () => {
 	const scaleX = window.innerWidth / CANVAS_WIDTH;
