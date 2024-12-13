@@ -88,16 +88,16 @@ export default class Door extends GameObject {
 		const dimensions = new Vector();
 
 		if (direction === Direction.Left) {
-			dimensions.set(Doorway.VERTICAL_WIDTH, Doorway.VERTICAL_HEIGHT);
+			dimensions.set(Door.VERTICAL_WIDTH, Door.VERTICAL_HEIGHT);
 		}
 		else if (direction === Direction.Right) {
-			dimensions.set(Doorway.VERTICAL_WIDTH, Doorway.VERTICAL_HEIGHT);
+			dimensions.set(Door.VERTICAL_WIDTH, Door.VERTICAL_HEIGHT);
 		}
 		else if (direction === Direction.Up) {
-			dimensions.set(Doorway.HORIZONTAL_WIDTH, Doorway.HORIZONTAL_HEIGHT);
+			dimensions.set(Door.HORIZONTAL_WIDTH, Door.HORIZONTAL_HEIGHT);
 		}
 		else {
-			dimensions.set(Doorway.HORIZONTAL_WIDTH, Doorway.HORIZONTAL_HEIGHT);
+			dimensions.set(Door.HORIZONTAL_WIDTH, Door.HORIZONTAL_HEIGHT);
 		}
 
 		return dimensions;
@@ -108,16 +108,16 @@ export default class Door extends GameObject {
 		let doorways;
 
 		if (this.direction === Direction.Left) {
-			doorways = Doorway.LEFT_OPEN_SPRITES;
+			doorways = Door.LEFT_OPEN_SPRITES;
 		}
 		else if (this.direction === Direction.Right) {
-			doorways = Doorway.RIGHT_OPEN_SPRITES;
+			doorways = Door.RIGHT_OPEN_SPRITES;
 		}
 		else if (this.direction === Direction.Up) {
-			doorways = Doorway.TOP_OPEN_SPRITES;
+			doorways = Door.TOP_OPEN_SPRITES;
 		}
 		else {
-			doorways = Doorway.BOTTOM_OPEN_SPRITES;
+			doorways = Door.BOTTOM_OPEN_SPRITES;
 		}
 
 		doorways.forEach((doorway) => {
@@ -132,16 +132,16 @@ export default class Door extends GameObject {
 		let doorways;
 
 		if (this.direction === Direction.Left) {
-			doorways = Doorway.LEFT_CLOSE_SPRITES;
+			doorways = Door.LEFT_CLOSE_SPRITES;
 		}
 		else if (this.direction === Direction.Right) {
-			doorways = Doorway.RIGHT_CLOSE_SPRITES;
+			doorways = Door.RIGHT_CLOSE_SPRITES;
 		}
 		else if (this.direction === Direction.Up) {
-			doorways = Doorway.TOP_CLOSE_SPRITES;
+			doorways = Door.TOP_CLOSE_SPRITES;
 		}
 		else {
-			doorways = Doorway.BOTTOM_CLOSE_SPRITES;
+			doorways = Door.BOTTOM_CLOSE_SPRITES;
 		}
 
 		doorways.forEach((doorway) => {
@@ -211,19 +211,19 @@ export default class Door extends GameObject {
 
 		if (this.direction === Direction.Up) {
 			collider.position.x = this.position.x + collider.dimensions.x / 2;
-			canvas.dispatchEvent(Doorway.SHIFT_UP);
+			canvas.dispatchEvent(Door.SHIFT_UP);
 		}
 		else if (this.direction === Direction.Down) {
 			collider.position.x = this.position.x + collider.dimensions.x / 2;
-			canvas.dispatchEvent(Doorway.SHIFT_DOWN);
+			canvas.dispatchEvent(Door.SHIFT_DOWN);
 		}
 		else if (this.direction === Direction.Left) {
 			collider.position.y = this.position.y;
-			canvas.dispatchEvent(Doorway.SHIFT_LEFT);
+			canvas.dispatchEvent(Door.SHIFT_LEFT);
 		}
 		else {
 			collider.position.y = this.position.y;
-			canvas.dispatchEvent(Doorway.SHIFT_RIGHT);
+			canvas.dispatchEvent(Door.SHIFT_RIGHT);
 		}
 	}
 

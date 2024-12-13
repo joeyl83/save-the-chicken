@@ -8,7 +8,10 @@
 		}
 	],
 	"fonts": [
-
+		{
+			"name": "Font",
+			"path": "./assets/fonts/font.ttf"
+		}
 	],
 	"sounds": [
 		

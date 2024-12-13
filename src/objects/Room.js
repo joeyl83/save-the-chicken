@@ -10,11 +10,9 @@ import Direction from '../enums/Direction.js';
 import EnemyType from '../enums/EnemyType.js';
 import ImageName from '../enums/ImageName.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, images } from '../globals.js';
-//import Doorway from './Doorway.js';
-//import Switch from './Switch.js';
+import Door from './Door.js';
 import Tile from './Tile.js';
 //import Heart from './Heart.js';
-//import Pot from './Pot.js';
 
 export default class Room {
 	static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -34,6 +32,7 @@ export default class Room {
 		Room.TOP_EDGE + (Room.BOTTOM_EDGE - Room.TOP_EDGE) / 2
 	);
 
+	//Those values down below needs to change
 	static TILE_TOP_LEFT_CORNER = 3;
 	static TILE_TOP_RIGHT_CORNER = 4;
 	static TILE_BOTTOM_LEFT_CORNER = 22;
@@ -174,15 +173,15 @@ export default class Room {
 
 	updateObjects(dt) {
 		this.objects.forEach((object) => {
-			if(object instanceof Pot){
-				if(((object.position.x <= Room.RENDER_OFFSET_X) || (object.position.y <= Room.RENDER_OFFSET_Y)
-					|| (object.position.x >= Room.RIGHT_EDGE - Room.RENDER_OFFSET_X) ||
-					(object.position.y >= Room.BOTTOM_EDGE - Room.RENDER_OFFSET_Y)) && 
-					object.breakAnimation == null && !object.isHeld){
-					object.break();
-				}
-			}
-			object.update(dt);
+			// if(object instanceof Pot){
+			// 	if(((object.position.x <= Room.RENDER_OFFSET_X) || (object.position.y <= Room.RENDER_OFFSET_Y)
+			// 		|| (object.position.x >= Room.RIGHT_EDGE - Room.RENDER_OFFSET_X) ||
+			// 		(object.position.y >= Room.BOTTOM_EDGE - Room.RENDER_OFFSET_Y)) && 
+			// 		object.breakAnimation == null && !object.isHeld){
+			// 		object.break();
+			// 	}
+			// }
+			// object.update(dt);
 		});
 	}
 
@@ -335,56 +334,56 @@ export default class Room {
 	generateObjects() {
 		const objects = [];
 
-		objects.push(
-			new Switch(
-				new Vector(Switch.WIDTH, Switch.HEIGHT),
-				new Vector(
-					getRandomPositiveInteger(
-						Room.LEFT_EDGE + Switch.WIDTH,
-						Room.RIGHT_EDGE - Switch.WIDTH * 2
-					),
-					getRandomPositiveInteger(
-						Room.TOP_EDGE + Switch.HEIGHT,
-						Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-					)
-				),
-				this
-			)
-		);
+		// objects.push(
+		// 	new Switch(
+		// 		new Vector(Switch.WIDTH, Switch.HEIGHT),
+		// 		new Vector(
+		// 			getRandomPositiveInteger(
+		// 				Room.LEFT_EDGE + Switch.WIDTH,
+		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
+		// 			),
+		// 			getRandomPositiveInteger(
+		// 				Room.TOP_EDGE + Switch.HEIGHT,
+		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
+		// 			)
+		// 		),
+		// 		this
+		// 	)
+		// );
 
-		objects.push(
-			new Pot(
-				new Vector(Pot.WIDTH, Pot.HEIGHT),
-				new Vector(
-					getRandomPositiveInteger(
-						Room.LEFT_EDGE + Switch.WIDTH,
-						Room.RIGHT_EDGE - Switch.WIDTH * 2
-					),
-					getRandomPositiveInteger(
-						Room.TOP_EDGE + Switch.HEIGHT,
-						Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-					)
-				),
-				this
-			)
-		);
+		// objects.push(
+		// 	new Pot(
+		// 		new Vector(Pot.WIDTH, Pot.HEIGHT),
+		// 		new Vector(
+		// 			getRandomPositiveInteger(
+		// 				Room.LEFT_EDGE + Switch.WIDTH,
+		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
+		// 			),
+		// 			getRandomPositiveInteger(
+		// 				Room.TOP_EDGE + Switch.HEIGHT,
+		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
+		// 			)
+		// 		),
+		// 		this
+		// 	)
+		// );
 
-		objects.push(
-			new Pot(
-				new Vector(Pot.WIDTH, Pot.HEIGHT),
-				new Vector(
-					getRandomPositiveInteger(
-						Room.LEFT_EDGE + Switch.WIDTH,
-						Room.RIGHT_EDGE - Switch.WIDTH * 2
-					),
-					getRandomPositiveInteger(
-						Room.TOP_EDGE + Switch.HEIGHT,
-						Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-					)
-				),
-				this
-			)
-		);
+		// objects.push(
+		// 	new Pot(
+		// 		new Vector(Pot.WIDTH, Pot.HEIGHT),
+		// 		new Vector(
+		// 			getRandomPositiveInteger(
+		// 				Room.LEFT_EDGE + Switch.WIDTH,
+		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
+		// 			),
+		// 			getRandomPositiveInteger(
+		// 				Room.TOP_EDGE + Switch.HEIGHT,
+		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
+		// 			)
+		// 		),
+		// 		this
+		// 	)
+		// );
 
 		objects.push(...this.doorways);
 
@@ -397,34 +396,34 @@ export default class Room {
 	generateDoorways() {
 		const doorways = [];
 
+		// doorways.push(
+		// 	new Door(
+		// 		Door.getDimensionsFromDirection(Direction.Up),
+		// 		Door.getPositionFromDirection(Direction.Up),
+		// 		Direction.Up,
+		// 		this
+		// 	)
+		// );
+		// doorways.push(
+		// 	new Door(
+		// 		Door.getDimensionsFromDirection(Direction.Down),
+		// 		Door.getPositionFromDirection(Direction.Down),
+		// 		Direction.Down,
+		// 		this
+		// 	)
+		// );
 		doorways.push(
-			new Doorway(
-				Doorway.getDimensionsFromDirection(Direction.Up),
-				Doorway.getPositionFromDirection(Direction.Up),
-				Direction.Up,
-				this
-			)
-		);
-		doorways.push(
-			new Doorway(
-				Doorway.getDimensionsFromDirection(Direction.Down),
-				Doorway.getPositionFromDirection(Direction.Down),
-				Direction.Down,
-				this
-			)
-		);
-		doorways.push(
-			new Doorway(
-				Doorway.getDimensionsFromDirection(Direction.Left),
-				Doorway.getPositionFromDirection(Direction.Left),
+			new Door(
+				Door.getDimensionsFromDirection(Direction.Left),
+				Door.getPositionFromDirection(Direction.Left),
 				Direction.Left,
 				this
 			)
 		);
 		doorways.push(
-			new Doorway(
-				Doorway.getDimensionsFromDirection(Direction.Right),
-				Doorway.getPositionFromDirection(Direction.Right),
+			new Door(
+				Door.getDimensionsFromDirection(Direction.Right),
+				Door.getPositionFromDirection(Direction.Right),
 				Direction.Right,
 				this
 			)
@@ -445,10 +444,10 @@ export default class Room {
 		});
 	}
 
-	spawnHeart(position){
-		let randomNumber = getRandomPositiveInteger(1, 3);
-		if(Math.floor(randomNumber) === 1){
-			this.objects.push(new Heart(new Vector(Heart.WIDTH, Heart.HEIGHT), position, this));
-		}
-	}
+	// spawnHeart(position){
+	// 	let randomNumber = getRandomPositiveInteger(1, 3);
+	// 	if(Math.floor(randomNumber) === 1){
+	// 		this.objects.push(new Heart(new Vector(Heart.WIDTH, Heart.HEIGHT), position, this));
+	// 	}
+	// }
 }
