@@ -9,8 +9,8 @@
 		{
 			"name": "tiles",
 			"path": "./assets/images/tiles.png",
-			"width": 304,
-			"height": 208
+			"width": 96,
+			"height": 368
 		}
 	],
 	"fonts": [

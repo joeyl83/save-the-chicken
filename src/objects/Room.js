@@ -15,8 +15,10 @@ import Tile from './Tile.js';
 //import Heart from './Heart.js';
 
 export default class Room {
-	static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
-	static HEIGHT = Math.floor(CANVAS_HEIGHT / Tile.TILE_SIZE) - 2;
+	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
+	// static HEIGHT = Math.floor(CANVAS_HEIGHT / Tile.TILE_SIZE) - 2;
+	static WIDTH = 10;
+	static HEIGHT = 17;
 	static RENDER_OFFSET_X = (CANVAS_WIDTH - Room.WIDTH * Tile.TILE_SIZE) / 2;
 	static RENDER_OFFSET_Y = (CANVAS_HEIGHT - Room.HEIGHT * Tile.TILE_SIZE) / 2;
 
