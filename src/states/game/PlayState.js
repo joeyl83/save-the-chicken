@@ -7,18 +7,18 @@ import Dungeon from '../../objects/Dungeon.js';
 import UserInterface from '../../services/UserInterface.js';
 
 export default class PlayState extends State {
-	constructor() {
+	constructor(mapDefinition) {
 		super();
 
 		this.player = new Player();
-		this.dungeon = new Dungeon(this.player);
-		this.userInterface = new UserInterface(this.player);
+		this.dungeon = new Dungeon(this.player, mapDefinition);
+		//this.userInterface = new UserInterface(this.player);
 	}
 
-	enter() {
+	enter(mapDefinition) {
 		this.player.reset();
-		this.dungeon = new Dungeon(this.player);
-		sounds.play(SoundName.Music);
+		//this.dungeon = new Dungeon(this.player, mapDefinition);
+		//sounds.play(SoundName.Music);
 	}
 
 	update(dt) {
@@ -36,6 +36,6 @@ export default class PlayState extends State {
 
 	render() {
 		this.dungeon.render();
-		this.userInterface.render();
+		//this.userInterface.render();
 	}
 }

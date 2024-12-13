@@ -53,7 +53,7 @@ export default class Room {
 	 *
 	 * @param {Player} player
 	 */
-	constructor(player, isShifting = false) {
+	constructor(player, mapDefinition, isShifting = false) {
 		this.player = player;
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
@@ -61,10 +61,14 @@ export default class Room {
 			Tile.TILE_SIZE,
 			Tile.TILE_SIZE
 		);
-		this.tiles = this.generateWallsAndFloors();
-		this.entities = this.generateEntities();
-		this.doorways = this.generateDoorways();
-		this.objects = this.generateObjects();
+		//this.tiles = this.generateWallsAndFloors();
+		this.tiles = Room.generateTiles(mapDefinition, this.sprites);
+		// this.entities = this.generateEntities();
+		// this.doorways = this.generateDoorways();
+		// this.objects = this.generateObjects();
+		this.entities = [];
+		this.doorways = [];
+		this.objects = [];
 		this.renderQueue = this.buildRenderQueue();
 
 		// Used for drawing when this room is the next room, adjacent to the active.
@@ -86,6 +90,22 @@ export default class Room {
 		this.renderQueue.forEach((elementToRender) => {
 			elementToRender.render(this.adjacentOffset);
 		});
+	}
+
+	static generateTiles(layerData, sprites) {
+		const tiles = [];
+
+		layerData.forEach((tileId) => {
+			// map.json indexes tiles starting from 1 and not 0, so we must adjust it.
+			tileId--;
+
+			// -1 means there should be no tile at this location.
+			const tile = tileId === -1 ? null : new Tile(tileId, sprites);
+
+			tiles.push(tile);
+		});
+
+		return tiles;
 	}
 
 	/**
@@ -186,11 +206,24 @@ export default class Room {
 	}
 
 	renderTiles() {
-		this.tiles.forEach((tileRow) => {
-			tileRow.forEach((tile) => {
-				tile.render(this.adjacentOffset);
-			});
-		});
+		// this.tiles.forEach((tileRow) => {
+		// 	tileRow.forEach((tile) => {
+		// 		tile.render(this.adjacentOffset);
+		// 	});
+		// });
+
+		for (let y = 0; y < Room.HEIGHT; y++) {
+			for (let x = 0; x < Room.WIDTH; x++) {
+				const tile = this.getTile(x, y);
+				if(tile){
+					tile.render(x, y)
+				}
+			}
+		}
+	}
+
+	getTile(x, y) {
+		return this.tiles[x + y * Room.WIDTH];
 	}
 
 	/**

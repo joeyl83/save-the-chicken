@@ -6,7 +6,7 @@ import {
 	CANVAS_HEIGHT,
 	CANVAS_WIDTH,
 	context,
-	//debug,
+	debug,
 	timer,
 } from '../globals.js';
 import Room from './Room.js';
@@ -21,11 +21,11 @@ export default class Dungeon {
 	 *
 	 * @param {Player} player
 	 */
-	constructor(player) {
+	constructor(player, mapDefinition) {
 		this.player = player;
 
 		// Current room the player is in.
-		this.currentRoom = new Room(player);
+		this.currentRoom = new Room(player, mapDefinition);
 
 		// Room we're moving the camera to during a shift and becomes active room afterwards.
 		this.nextRoom = null;

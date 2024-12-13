@@ -4,6 +4,7 @@ import Sounds from '../lib/Sounds.js';
 import StateMachine from '../lib/StateMachine.js';
 import Timer from '../lib/Timer.js';
 import Input from '../lib/Input.js';
+import Debug from '../lib/Debug.js';
 
 export const canvas = document.createElement('canvas');
 export const context =
@@ -38,6 +39,9 @@ export const stateMachine = new StateMachine();
 export const timer = new Timer();
 export const input = new Input(canvas);
 export const sounds = new Sounds();
+export const debug = new Debug();
 
 
 images.load(assetDefinition.images);
+
+export const DEBUG = false;

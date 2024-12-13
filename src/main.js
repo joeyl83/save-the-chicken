@@ -47,11 +47,15 @@ images.load(imageDefinitions);
 fonts.load(fontDefinitions);
 sounds.load(soundDefinitions);
 
+const testMapDefinition =  await fetch('./config/map.json').then((response) =>
+	response.json()
+);
+
 // Add all the states to the state machine.
 stateMachine.add(GameStateName.Transition, new TransitionState());
 stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
-//stateMachine.add(GameStateName.Play, new PlayState());
+stateMachine.add(GameStateName.Play, new PlayState(testMapDefinition));
 stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
 
 
