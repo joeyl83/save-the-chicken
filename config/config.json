@@ -23,6 +23,18 @@
 			"path": "./assets/images/chicken_sprites.png",
 			"width": 64,
 			"height": 64
+		},
+		{
+			"name": "slime",
+			"path": "./assets/images/slime_sprites.png",
+			"width": 192,
+			"height": 96
+		},
+		{
+			"name": "skeleton",
+			"path": "./assets/images/skeleton_sprites.png",
+			"width": 192,
+			"height": 320
 		}
 	],
 	"fonts": [
