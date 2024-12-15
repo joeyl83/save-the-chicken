@@ -35,32 +35,53 @@ export default class Slime extends BotEntity {
 
 		this.positionOffset = { x: 0, y: 0 };
 		this.hitboxOffsets = new Hitbox(
-			15,
-			Slime.HEIGHT - 3,
+			7,
+			Slime.HEIGHT + 2,
 			0,
 			-Slime.HEIGHT + 6
 		);
-		this.position.x = Room.LEFT_EDGE + 15;
+		this.position.x = Room.RIGHT_EDGE - 15;
 		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2) - 40;
-		this.dimensions.x = Chicken.WIDTH;
-		this.dimensions.y = Chicken.HEIGHT;
+		this.dimensions.x = Slime.WIDTH;
+		this.dimensions.y = Slime.HEIGHT;
         this.speed = 30;
-        this.health = Chicken.MAX_HEALTH;
+        this.health = Slime.MAX_HEALTH;
 
+		// const animations = {
+		// 	[BotEntityStateName.Idle]: {
+		// 		[Direction.Up]: new Animation([0], 1),
+		// 		[Direction.Down]: new Animation([0], 1),
+		// 		[Direction.Left]: new Animation([0], 1),
+		// 		[Direction.Right]: new Animation([0], 1),
+		// 	},
+		// 	[BotEntityStateName.Walking]: {
+		// 		[Direction.Up]: new Animation([1, 2, 3], 0.15),
+		// 		[Direction.Down]: new Animation([1, 2, 3], 0.15),
+		// 		[Direction.Left]: new Animation([1, 2, 3], 0.15),
+		// 		[Direction.Right]: new Animation([1, 2, 3], 0.15),
+		// 	}
+		// };
 		const animations = {
 			[BotEntityStateName.Idle]: {
-				[Direction.Up]: new Animation([0], 1),
-				[Direction.Down]: new Animation([0], 1),
-				[Direction.Left]: new Animation([0], 1),
-				[Direction.Right]: new Animation([0], 1),
+				[Direction.Up]: new Animation([0, 1, 2, 3], 1),
+				[Direction.Down]: new Animation([0, 1, 2, 3], 1),
+				[Direction.Left]: new Animation([0, 1, 2, 3],1),
+				[Direction.Right]: new Animation([0, 1, 2, 3], 1),
 			},
 			[BotEntityStateName.Walking]: {
-				[Direction.Up]: new Animation([1, 2, 3], 0.2),
-				[Direction.Down]: new Animation([1, 2, 3], 0.2),
-				[Direction.Left]: new Animation([1, 2, 3], 0.2),
-				[Direction.Right]: new Animation([1, 2, 3], 0.2),
+				[Direction.Up]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
+				[Direction.Down]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
+				[Direction.Left]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
+				[Direction.Right]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
+			},
+			[BotEntityStateName.Death]: {
+				[Direction.Up]: new Animation([12, 13, 14, 15, 16, 17], 1),
+				[Direction.Down]: new Animation([12, 13, 14, 15, 16, 17], 1),
+				[Direction.Left]: new Animation([12, 13, 14, 15, 16, 17], 1),
+				[Direction.Right]: new Animation([12, 13, 14, 15, 16, 17], 1),
 			}
 		};
+		
 
 		this.stateMachine = this.initializeStateMachine(animations);
 
@@ -72,7 +93,6 @@ export default class Slime extends BotEntity {
     }
 
 	update(dt) {
-		//if (this.isDead) return;
 		super.update(dt)
 	
 		if (Math.random() < 0.005) {
@@ -87,7 +107,7 @@ export default class Slime extends BotEntity {
 
 		context.globalAlpha = this.alpha;
 
-		super.render(this.positionOffset);
+		super.render(this.positionOffset);	//
 
 		context.restore();
 	}

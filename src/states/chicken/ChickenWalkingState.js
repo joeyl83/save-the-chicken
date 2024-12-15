@@ -1,17 +1,12 @@
-import Animation from '../../../../lib/Animation.js';
-import {
-	didSucceedChance,
-	getRandomPositiveInteger,
-	pickRandomElement,
-} from '../../../../lib/Random.js';
-import State from '../../../../lib/State.js';
-import Enemy from '../../../entities/enemies/Enemy.js';
-import Direction from '../../../enums/Direction.js';
-import EnemyStateName from '../../../enums/EnemyStateName.js';
-import { timer } from '../../../globals.js';
-import Room from '../../../objects/Room.js';
+import { getRandomPositiveInteger, pickRandomElement } from "../../../lib/Random.js";
+import State from "../../../lib/State.js";
+import Enemy from "../../entities/Enemies/Enemy.js";
+import Direction from "../../enums/Direction.js";
+import EnemyStateName from "../../enums/EnemyStateName.js";
+import { timer } from "../../globals.js";
+import Room from "../../objects/Room.js";
 
-export default class EnemyWalkingState extends State {
+export default class ChickenWalkingState extends State {
 	static IDLE_CHANCE = 0.5;
 	static MOVE_DURATION_MIN = 2;
 	static MOVE_DURATION_MAX = 6;
@@ -52,12 +47,12 @@ export default class EnemyWalkingState extends State {
 	 * Otherwise, start the movement timer again.
 	 */
 	decideMovement() {
-		if (didSucceedChance(EnemyWalkingState.IDLE_CHANCE)) {
-			this.enemy.changeState(EnemyStateName.Idle);
-		} else {
-			this.reset();
-			this.startTimer();
-		}
+		// if (didSucceedChance(EnemyWalkingState.IDLE_CHANCE)) {
+		// 	this.enemy.changeState(EnemyStateName.Idle);
+		// } else {
+		// 	this.reset();
+		// 	this.startTimer();
+		// }
 	}
 
 	/**
@@ -73,8 +68,8 @@ export default class EnemyWalkingState extends State {
 		]);
 		this.enemy.currentAnimation = this.animation[this.enemy.direction];
 		this.moveDuration = getRandomPositiveInteger(
-			EnemyWalkingState.MOVE_DURATION_MIN,
-			EnemyWalkingState.MOVE_DURATION_MAX
+			ChickenWalkingState.MOVE_DURATION_MIN,
+			ChickenWalkingState.MOVE_DURATION_MAX
 		);
 	}
 
@@ -122,3 +117,7 @@ export default class EnemyWalkingState extends State {
 		}
 	}
 }
+function didSucceedChance(IDLE_CHANCE) {
+	throw new Error("Function not implemented.");
+}
+

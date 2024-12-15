@@ -110,8 +110,8 @@ export default class Chicken extends BotEntity {
 
 		this.positionOffset = { x: 0, y: 0 };
 		this.hitboxOffsets = new Hitbox(
-			15,
-			Chicken.HEIGHT - 3,
+			7,
+			Chicken.HEIGHT + 2,
 			0,
 			-Chicken.HEIGHT + 6
 		);
@@ -130,10 +130,10 @@ export default class Chicken extends BotEntity {
 				[Direction.Right]: new Animation([0], 1),
 			},
 			[BotEntityStateName.Walking]: {
-				[Direction.Up]: new Animation([1, 2, 3], 0.2),
-				[Direction.Down]: new Animation([1, 2, 3], 0.2),
-				[Direction.Left]: new Animation([1, 2, 3], 0.2),
-				[Direction.Right]: new Animation([1, 2, 3], 0.2),
+				[Direction.Up]: new Animation([1, 2, 3], 0.15),
+				[Direction.Down]: new Animation([1, 2, 3], 0.15),
+				[Direction.Left]: new Animation([1, 2, 3], 0.15),
+				[Direction.Right]: new Animation([1, 2, 3], 0.15),
 			}
 		};
 
