@@ -51,19 +51,19 @@ export default class Skeleton extends BotEntity {
 			[BotEntityStateName.Idle]: {
 				[Direction.Up]: new Animation([0, 1, 2, 3, 5], 1),
 				[Direction.Down]: new Animation([0, 1, 2, 3, 5], 1),
-				[Direction.Left]: new Animation([0, 1, 2, 3, 5],1),
+				[Direction.Left]: new Animation([0, 1, 2, 3, 5],1, { flip: true }),
 				[Direction.Right]: new Animation([0, 1, 2, 3, 5], 1),
 			},
 			[BotEntityStateName.Walking]: {
 				[Direction.Up]: new Animation([12, 13, 14, 15, 16, 17], 0.15),
 				[Direction.Down]: new Animation([18, 19, 20, 21, 22, 23], 0.15),
-				[Direction.Left]: new Animation([24, 25, 26, 27, 28, 29], 0.15),
+				[Direction.Left]: new Animation([24, 25, 26, 27, 28, 29], 0.15, { flip: true }),
 				[Direction.Right]: new Animation([24, 25, 26, 27, 28, 29], 0.15),
 			},
 			[BotEntityStateName.Death]: {
 				[Direction.Up]: new Animation([36, 37, 38, 39], 1),
 				[Direction.Down]: new Animation([36, 37, 38, 39], 1),
-				[Direction.Left]: new Animation([36, 37, 38, 39], 1),
+				[Direction.Left]: new Animation([36, 37, 38, 39], 1, { flip: true }),
 				[Direction.Right]: new Animation([36, 37, 38, 39], 1),
 			}
 		};
@@ -98,6 +98,29 @@ export default class Skeleton extends BotEntity {
 		context.restore();
 	}
 
+	renderSpriteWithFlip(spriteSheet, animation, x, y, width, height) {
+		const frame = animation.getCurrentFrame();
+		const flip = animation.flip;
+	
+		context.save();
+	
+		if (flip) {
+			// Flip horizontally
+			context.scale(-1, 1);
+			x = -x - width;
+		}
+	
+		context.drawImage(
+			spriteSheet,
+			frame * width, 0,
+			width, height,
+			x, y,
+			width, height
+		);
+	
+		context.restore();
+	}
+	
     receiveDamage(damage) {
         this.health -= damage;
         if (this.health <= 0) {

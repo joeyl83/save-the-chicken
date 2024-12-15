@@ -1,6 +1,6 @@
-import Animation from '../../../../lib/Animation.js';
-import { getRandomPositiveInteger } from '../../../../lib/Random.js';
-import State from '../../../../lib/State.js';
+
+import { getRandomPositiveInteger } from '../../../lib/Random.js';
+import State from '../../../lib/State.js';
 import Enemy from '../../entities/Enemies/Enemy.js';
 import BotEntityStateName from '../../enums/BotEntityStateName.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
@@ -14,7 +14,6 @@ export default class BotEntityIdlingState extends State {
 	 * In this state, the enemy does not move and
 	 * starts moving after a random period of time.
 	 *
-	 * @param {Enemy} enemy
 	 * @param {Animation} animation
 	 */
 	constructor(entity, animation) {
