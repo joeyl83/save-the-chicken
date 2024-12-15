@@ -15,6 +15,9 @@ import Room from '../objects/Room.js';
 import Direction from '../enums/Direction.js';
 import SoundName from '../enums/SoundName.js';
 import PlayerStateName from '../enums/PlayerStateName.js';
+import Chicken from './Animals/Chicken.js';
+import Skeleton from './Enemies/Skeleton.js';
+import Slime from './Enemies/Slime.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16;
@@ -146,14 +149,18 @@ export default class Player extends GameEntity {
 		return stateMachine;
 	}
 
-	receiveDamage(damage) {
-		this.health -= damage;
-		sounds.play(SoundName.HitPlayer);
+	receiveDamage(damage, enemy) {
+		if (enemy instanceof Slime || enemy instanceof Skeleton) {
+			this.health -= damage;
+			sounds.play(SoundName.HitPlayer);
+		}
 	}
 
-	becomeInvulnerable() {
-		this.isInvulnerable = true;
-		this.invulnerabilityTimer = this.startInvulnerabilityTimer();
+	becomeInvulnerable(enemy) {
+		if(enemy instanceof Slime || enemy instanceof Skeleton){
+			this.isInvulnerable = true;
+			this.invulnerabilityTimer = this.startInvulnerabilityTimer();
+		}
 	}
 
 	startInvulnerabilityTimer() {

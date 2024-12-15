@@ -200,8 +200,8 @@ export default class Room {
 				this.player.didCollideWithEntity(entity.hitbox) &&
 				!this.player.isInvulnerable
 			) {
-				this.player.receiveDamage(entity.damage);
-				this.player.becomeInvulnerable();
+				this.player.receiveDamage(entity.damage, entity);
+				this.player.becomeInvulnerable(entity);
 			}
 		});
 	}
