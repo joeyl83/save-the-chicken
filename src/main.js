@@ -57,6 +57,7 @@ stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
 stateMachine.add(GameStateName.Play, new PlayState(testMapDefinition));
 stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
+// stateMachine.add(GameStateName.Victory, new VictoryState());
 
 
 stateMachine.change(GameStateName.TitleScreen);

@@ -1,5 +1,7 @@
 const ImageName = {
 	Background: 'background',
+	GameOver: 'gameover',
+	Victory: 'victory',
 	Enemies: 'enemies',
 	Hearts: 'hearts',
 	PlayerSword: 'player_sword',
