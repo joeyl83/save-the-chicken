@@ -47,7 +47,7 @@ images.load(imageDefinitions);
 fonts.load(fontDefinitions);
 sounds.load(soundDefinitions);
 
-const testMapDefinition =  await fetch('./config/map.json').then((response) =>
+const testMapDefinition =  await fetch('./config/level0.json').then((response) =>
 	response.json()
 );
 

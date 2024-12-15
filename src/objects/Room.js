@@ -17,8 +17,8 @@ import Tile from './Tile.js';
 export default class Room {
 	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
 	// static HEIGHT = Math.floor(CANVAS_HEIGHT / Tile.TILE_SIZE) - 2;
-	static WIDTH = 10;
-	static HEIGHT = 17;
+	static WIDTH = 24;
+	static HEIGHT = 13;
 	static RENDER_OFFSET_X = (CANVAS_WIDTH - Room.WIDTH * Tile.TILE_SIZE) / 2;
 	static RENDER_OFFSET_Y = (CANVAS_HEIGHT - Room.HEIGHT * Tile.TILE_SIZE) / 2;
 
@@ -217,7 +217,7 @@ export default class Room {
 			for (let x = 0; x < Room.WIDTH; x++) {
 				const tile = this.getTile(x, y);
 				if(tile){
-					tile.render(x, y)
+					tile.render(x + (Room.RENDER_OFFSET_X / Tile.TILE_SIZE), y + (Room.RENDER_OFFSET_Y / Tile.TILE_SIZE))
 				}
 			}
 		}

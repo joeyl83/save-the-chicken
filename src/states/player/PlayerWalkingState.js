@@ -1,4 +1,4 @@
-import Animation from '../../../../lib/Animation.js';
+import Animation from '../../../lib/Animation.js';
 import Input from '../../../../lib/Input.js';
 import State from '../../../../lib/State.js';
 import Player from '../../entities/Player.js';
@@ -22,14 +22,14 @@ export default class PlayerWalkingState extends State {
 		this.player = player;
 		this.animation = {
 			[Direction.Up]: new Animation([8, 9, 10, 11], 0.2),
-			[Direction.Down]: new Animation([0, 1, 2, 3], 0.2),
-			[Direction.Left]: new Animation([12, 13, 14, 15], 0.2),
-			[Direction.Right]: new Animation([4, 5, 6, 7], 0.2),
+			[Direction.Down]: new Animation([18, 19, 20, 21, 22, 23], 0.2),
+			[Direction.Left]: new Animation([24, 25, 26, 27, 28, 29], 0.2),
+			[Direction.Right]: new Animation([24, 25, 26, 27, 28, 29], 0.2),
 		};
 	}
 
 	enter() {
-		this.player.sprites = this.player.walkingSprites;
+		this.player.sprites = this.player.mainSprites;
 		this.player.currentAnimation = this.animation[this.player.direction];
 	}
 
