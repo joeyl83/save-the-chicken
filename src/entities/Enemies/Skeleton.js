@@ -41,7 +41,7 @@ export default class Skeleton extends BotEntity {
 			-Skeleton.HEIGHT + 6
 		);
 		this.position.x = Room.RIGHT_EDGE - 15;
-		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2) - 40;
+		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2);
 		this.dimensions.x = Skeleton.WIDTH;
 		this.dimensions.y = Skeleton.HEIGHT;
         this.speed = 30;

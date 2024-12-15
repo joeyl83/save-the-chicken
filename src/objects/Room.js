@@ -61,8 +61,16 @@ export default class Room {
 	constructor(player, mapDefinition, isShifting = false) {
 		this.player = player;
 		this.chicken = new Chicken(player);
-		this.slime = new Slime(player);
-		this.skeleton = new Skeleton(player);
+		this.slimes = [];
+		for (let i = 0; i < 5; i++) {
+			this.slimes.push(new Slime(player));
+		}
+
+		this.skeletons = [];
+		for (let i = 0; i < 5; i++) {
+			this.skeletons.push(new Skeleton(player));
+		}
+
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
 			images.get(ImageName.Tiles),
@@ -365,8 +373,12 @@ export default class Room {
 
 		entities.push(this.player);
 		entities.push(this.chicken);
-		entities.push(this.slime);
-		entities.push(this.skeleton);
+		for (let i = 0; i < 5; i++) {
+			entities.push(this.slimes[i]);
+		}
+		for (let i = 0; i < 5; i++) {
+			entities.push(this.skeletons[i]);
+		}
 
 		return entities;
 	}

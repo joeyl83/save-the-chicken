@@ -41,7 +41,7 @@ export default class Slime extends BotEntity {
 			-Slime.HEIGHT + 6
 		);
 		this.position.x = Room.RIGHT_EDGE - 15;
-		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2) - 40;
+		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2);
 		this.dimensions.x = Slime.WIDTH;
 		this.dimensions.y = Slime.HEIGHT;
         this.speed = 30;
@@ -97,7 +97,7 @@ export default class Slime extends BotEntity {
 
 		context.restore();
 	}
-	
+
     receiveDamage(damage) {
         this.health -= damage;
         if (this.health <= 0) {
