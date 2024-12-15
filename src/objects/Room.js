@@ -65,10 +65,9 @@ export default class Room {
 		);
 		//this.tiles = this.generateWallsAndFloors();
 		this.tiles = Room.generateTiles(mapDefinition, this.sprites);
-		// this.entities = this.generateEntities();
+		this.entities = this.generateEntities();
 		// this.doorways = this.generateDoorways();
 		// this.objects = this.generateObjects();
-		this.entities = [];
 		this.doorways = [];
 		this.objects = [];
 		this.renderQueue = this.buildRenderQueue();
@@ -97,7 +96,7 @@ export default class Room {
 	static generateTiles(layerData, sprites) {
 		const tiles = [];
 
-		layerData.forEach((tileId) => {
+		layerData.layers[0].data.forEach((tileId) => {
 			// map.json indexes tiles starting from 1 and not 0, so we must adjust it.
 			tileId--;
 
@@ -342,21 +341,21 @@ export default class Room {
 	 */
 	generateEntities() {
 		const entities = new Array();
-		const sprites = Sprite.generateSpritesFromSpriteSheet(
-			images.get(ImageName.Enemies),
-			Tile.TILE_SIZE,
-			Tile.TILE_SIZE
-		);
+		// const sprites = Sprite.generateSpritesFromSpriteSheet(
+		// 	images.get(ImageName.Enemies),
+		// 	Tile.TILE_SIZE,
+		// 	Tile.TILE_SIZE
+		// );
 
 		/**
 		 * Choose a random enemy type and fill the room with only that type.
 		 * This is more to make each room feel like a different room.
 		 */
-		const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
+		// const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
 
-		for (let i = 0; i < 10; i++) {
-			entities.push(EnemyFactory.createInstance(enemyType, sprites, this));
-		}
+		// for (let i = 0; i < 10; i++) {
+		// 	entities.push(EnemyFactory.createInstance(enemyType, sprites, this));
+		// }
 
 		entities.push(this.player);
 

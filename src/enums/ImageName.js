@@ -4,6 +4,7 @@ const ImageName = {
 	Hearts: 'hearts',
 	PlayerSword: 'player_sword',
 	PlayerWalk: 'player_walk',
+	Player: 'player',
 	Tiles: 'tiles',
 	Switches: 'switches',
 	Pots: 'pots',

@@ -18,15 +18,15 @@ export default class PlayerIdlingState extends State {
 
 		this.player = player;
 		this.animation = {
-			[Direction.Up]: new Animation([8], 1),
+			[Direction.Up]: new Animation([12], 1),
 			[Direction.Down]: new Animation([0], 1),
-			[Direction.Left]: new Animation([12], 1),
-			[Direction.Right]: new Animation([4], 1),
+			[Direction.Left]: new Animation([6], 1),
+			[Direction.Right]: new Animation([6], 1),
 		};
 	}
 
 	enter() {
-		this.player.sprites = this.player.walkingSprites;
+		this.player.sprites = this.player.mainSprites;
 		this.player.currentAnimation = this.animation[this.player.direction];
 	}
 

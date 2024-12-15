@@ -19,8 +19,8 @@ import PlayerStateName from '../enums/PlayerStateName.js';
 export default class Player extends GameEntity {
 	static WIDTH = 16;
 	static HEIGHT = 22;
-	static WALKING_SPRITE_WIDTH = 16;
-	static WALKING_SPRITE_HEIGHT = 32;
+	static MAIN_SPRITE_WIDTH = 32;
+	static MAIN_SPRITE_HEIGHT = 32;
 	static SWORD_SWINGING_SPRITE_WIDTH = 32;
 	static SWORD_SWINGING_SPRITE_HEIGHT = 32;
 	static LIFTING_SPRITE_WIDTH = 16;
@@ -40,11 +40,11 @@ export default class Player extends GameEntity {
 	constructor() {
 		super();
 
-		// this.walkingSprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.PlayerWalk),
-		// 	Player.WALKING_SPRITE_WIDTH,
-		// 	Player.WALKING_SPRITE_HEIGHT
-		// );
+		this.mainSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.Player),
+			Player.MAIN_SPRITE_WIDTH,
+			Player.MAIN_SPRITE_HEIGHT
+		);
 		// this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
 		// 	images.get(ImageName.PlayerSword),
 		// 	Player.SWORD_SWINGING_SPRITE_WIDTH,
@@ -61,7 +61,7 @@ export default class Player extends GameEntity {
 		// 	Player.CARRYING_SPRITE_HEIGHT
 		// )
 
-		this.sprites = this.walkingSprites;
+		this.sprites = this.mainSprites;
 
 		/**
 		 * Since the regular sprite and sword-swinging sprite are different dimensions,
