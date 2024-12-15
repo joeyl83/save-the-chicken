@@ -66,25 +66,25 @@ export default class PlayerSwordSwingingState extends State {
 		if (this.player.direction === Direction.Left) {
 			hitboxWidth = this.player.dimensions.x / 2;
 			hitboxHeight = this.player.dimensions.x;
-			hitboxX = this.player.position.x - hitboxWidth;
+			hitboxX = this.player.position.x - hitboxWidth + 7;
 			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
 		}
 		else if (this.player.direction === Direction.Right) {
 			hitboxWidth = this.player.dimensions.x / 2;
 			hitboxHeight = this.player.dimensions.x;
-			hitboxX = this.player.position.x + this.player.dimensions.x;
+			hitboxX = this.player.position.x + this.player.dimensions.x + 7;
 			hitboxY = this.player.position.y + this.player.dimensions.y / 2;
 		}
 		else if (this.player.direction === Direction.Up) {
 			hitboxWidth = this.player.dimensions.x;
 			hitboxHeight = this.player.dimensions.x / 2;
-			hitboxX = this.player.position.x;
+			hitboxX = this.player.position.x + 7;
 			hitboxY = this.player.position.y;
 		}
 		else {
 			hitboxWidth = this.player.dimensions.x;
 			hitboxHeight = this.player.dimensions.x / 2;
-			hitboxX = this.player.position.x;
+			hitboxX = this.player.position.x + 7;
 			hitboxY = this.player.position.y + this.player.dimensions.y + 4;
 		}
 

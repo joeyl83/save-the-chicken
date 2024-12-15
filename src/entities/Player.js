@@ -1,5 +1,5 @@
 import GameEntity from './GameEntity.js';
-import { context, images, sounds, timer } from '../globals.js';
+import { context, images, sounds, timer, debug, DEBUG } from '../globals.js';
 import StateMachine from '../../lib/StateMachine.js';
 import PlayerWalkingState from './../states/player/PlayerWalkingState.js';
 import PlayerSwordSwingingState from './../states/player/PlayerSwordSwingingState.js';
@@ -113,9 +113,9 @@ export default class Player extends GameEntity {
 
 		context.restore();
 
-		// if (DEBUG) {
-		// 	this.swordHitbox.render(context);
-		// }
+		if (DEBUG) {
+			this.swordHitbox.render(context);
+		}
 	}
 
 	reset() {
