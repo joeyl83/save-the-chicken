@@ -47,38 +47,24 @@ export default class Skeleton extends BotEntity {
         this.speed = 30;
         this.health = Skeleton.MAX_HEALTH;
 
-		// const animations = {
-		// 	[BotEntityStateName.Idle]: {
-		// 		[Direction.Up]: new Animation([0], 1),
-		// 		[Direction.Down]: new Animation([0], 1),
-		// 		[Direction.Left]: new Animation([0], 1),
-		// 		[Direction.Right]: new Animation([0], 1),
-		// 	},
-		// 	[BotEntityStateName.Walking]: {
-		// 		[Direction.Up]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Down]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Left]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Right]: new Animation([1, 2, 3], 0.15),
-		// 	}
-		// };
 		const animations = {
 			[BotEntityStateName.Idle]: {
-				[Direction.Up]: new Animation([0, 1, 2, 3], 1),
-				[Direction.Down]: new Animation([0, 1, 2, 3], 1),
-				[Direction.Left]: new Animation([0, 1, 2, 3],1),
-				[Direction.Right]: new Animation([0, 1, 2, 3], 1),
+				[Direction.Up]: new Animation([0, 1, 2, 3, 5], 1),
+				[Direction.Down]: new Animation([0, 1, 2, 3, 5], 1),
+				[Direction.Left]: new Animation([0, 1, 2, 3, 5],1),
+				[Direction.Right]: new Animation([0, 1, 2, 3, 5], 1),
 			},
 			[BotEntityStateName.Walking]: {
-				[Direction.Up]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
-				[Direction.Down]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
-				[Direction.Left]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
-				[Direction.Right]: new Animation([6, 7, 8, 9, 10, 11], 0.15),
+				[Direction.Up]: new Animation([12, 13, 14, 15, 16, 17], 0.15),
+				[Direction.Down]: new Animation([18, 19, 20, 21, 22, 23], 0.15),
+				[Direction.Left]: new Animation([24, 25, 26, 27, 28, 29], 0.15),
+				[Direction.Right]: new Animation([24, 25, 26, 27, 28, 29], 0.15),
 			},
 			[BotEntityStateName.Death]: {
-				[Direction.Up]: new Animation([12, 13, 14, 15, 16, 17], 1),
-				[Direction.Down]: new Animation([12, 13, 14, 15, 16, 17], 1),
-				[Direction.Left]: new Animation([12, 13, 14, 15, 16, 17], 1),
-				[Direction.Right]: new Animation([12, 13, 14, 15, 16, 17], 1),
+				[Direction.Up]: new Animation([36, 37, 38, 39], 1),
+				[Direction.Down]: new Animation([36, 37, 38, 39], 1),
+				[Direction.Left]: new Animation([36, 37, 38, 39], 1),
+				[Direction.Right]: new Animation([36, 37, 38, 39], 1),
 			}
 		};
 		
@@ -112,10 +98,6 @@ export default class Skeleton extends BotEntity {
 		context.restore();
 	}
 
-	initializeLift(){
-        
-	}
-	
     receiveDamage(damage) {
         this.health -= damage;
         if (this.health <= 0) {

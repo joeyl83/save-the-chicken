@@ -14,6 +14,7 @@ import Door from './Door.js';
 import Tile from './Tile.js';
 import Chicken from '../entities/Animals/Chicken.js';
 import Slime from '../entities/Enemies/Slime.js';
+import Skeleton from '../entities/Enemies/Skeleton.js';
 //import Heart from './Heart.js';
 
 export default class Room {
@@ -61,6 +62,7 @@ export default class Room {
 		this.player = player;
 		this.chicken = new Chicken(player);
 		this.slime = new Slime(player);
+		this.skeleton = new Skeleton(player);
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
 			images.get(ImageName.Tiles),
@@ -364,6 +366,7 @@ export default class Room {
 		entities.push(this.player);
 		entities.push(this.chicken);
 		entities.push(this.slime);
+		entities.push(this.skeleton);
 
 		return entities;
 	}

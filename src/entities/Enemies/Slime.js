@@ -47,20 +47,6 @@ export default class Slime extends BotEntity {
         this.speed = 30;
         this.health = Slime.MAX_HEALTH;
 
-		// const animations = {
-		// 	[BotEntityStateName.Idle]: {
-		// 		[Direction.Up]: new Animation([0], 1),
-		// 		[Direction.Down]: new Animation([0], 1),
-		// 		[Direction.Left]: new Animation([0], 1),
-		// 		[Direction.Right]: new Animation([0], 1),
-		// 	},
-		// 	[BotEntityStateName.Walking]: {
-		// 		[Direction.Up]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Down]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Left]: new Animation([1, 2, 3], 0.15),
-		// 		[Direction.Right]: new Animation([1, 2, 3], 0.15),
-		// 	}
-		// };
 		const animations = {
 			[BotEntityStateName.Idle]: {
 				[Direction.Up]: new Animation([0, 1, 2, 3], 1),
@@ -110,10 +96,6 @@ export default class Slime extends BotEntity {
 		super.render(this.positionOffset);	//
 
 		context.restore();
-	}
-
-	initializeLift(){
-        
 	}
 	
     receiveDamage(damage) {
