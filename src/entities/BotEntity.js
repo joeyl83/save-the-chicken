@@ -7,7 +7,7 @@ export default class BotEntity extends GameEntity{
     }
 
     update(dt){
-
+        super.update(dt);
     }
 
     render(){

@@ -81,6 +81,11 @@ import { images, context, DEBUG } from "../../globals.js";
 import Hitbox from "../../../lib/Hitbox.js";
 import Animation from "../../../lib/Animation.js";
 import Player from "../Player.js";
+import StateMachine from "../../../lib/StateMachine.js";
+import BotEntityStateName from "../../enums/BotEntityStateName.js";
+import BotEntityIdlingState from "../../states/bot/BotEntityIdlingState.js";
+import BotEntityWalkingState from "../../states/bot/BotEntityWalkingState.js";
+import Direction from "../../enums/Direction.js";
 
 export default class Chicken extends BotEntity {
     static WIDTH = 16;
@@ -100,21 +105,38 @@ export default class Chicken extends BotEntity {
             Chicken.SPRITE_WIDTH,
             Chicken.SPRITE_LENGTH
         );
-        this.currentAnimation = new Animation([0], 1);
+        //this.currentAnimation = new Animation([0], 1);
 
 		this.positionOffset = { x: 0, y: 0 };
 		this.hitboxOffsets = new Hitbox(
-			10,
+			15,
 			Chicken.HEIGHT - 3,
-			-6,
+			0,
 			-Chicken.HEIGHT + 6
 		);
 		this.position.x = Room.LEFT_EDGE + 15;
 		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2) - 40;
 		this.dimensions.x = Chicken.WIDTH;
 		this.dimensions.y = Chicken.HEIGHT;
-        this.speed = Chicken.MAX_SPEED;
+        this.speed = 30;
         this.health = Chicken.MAX_HEALTH;
+
+		const animations = {
+			[BotEntityStateName.Idle]: {
+				[Direction.Up]: new Animation([0], 1),
+				[Direction.Down]: new Animation([0], 1),
+				[Direction.Left]: new Animation([0], 1),
+				[Direction.Right]: new Animation([0], 1),
+			},
+			[BotEntityStateName.Walking]: {
+				[Direction.Up]: new Animation([1, 2, 3], 0.2),
+				[Direction.Down]: new Animation([1, 2, 3], 0.2),
+				[Direction.Left]: new Animation([1, 2, 3], 0.2),
+				[Direction.Right]: new Animation([1, 2, 3], 0.2),
+			}
+		};
+
+		this.stateMachine = this.initializeStateMachine(animations);
 
         this.direction = this.getRandomDirection();
     }
@@ -123,7 +145,8 @@ export default class Chicken extends BotEntity {
     }
 
 	update(dt) {
-		if (this.isDead) return;
+		//if (this.isDead) return;
+		super.update(dt)
 	
 		if (Math.random() < 0.005) {
 			this.direction = this.getRandomDirection();
@@ -133,23 +156,13 @@ export default class Chicken extends BotEntity {
 	}
 
 	render() {
-		if (this.isDead) return;
-	
 		context.save();
-		context.globalAlpha = 1;
-		const frame = this.currentAnimation.getCurrentFrame();
-		this.sprites[frame].render(Math.floor(this.position.x), Math.floor(this.position.y));
+
+		context.globalAlpha = this.alpha;
+
+		super.render(this.positionOffset);
+
 		context.restore();
-	
-		if (DEBUG) {
-			context.fillStyle = "rgba(255, 0, 0, 0.5)";
-			context.fillRect(
-				this.position.x,
-				this.position.y,
-				this.dimensions.x,
-				this.dimensions.y
-			);
-		}
 	}
 
 	initializeLift(){
@@ -162,4 +175,21 @@ export default class Chicken extends BotEntity {
             this.isDead = true;
         }
     }
+
+	initializeStateMachine(animations) {
+		const stateMachine = new StateMachine();
+
+		stateMachine.add(
+			BotEntityStateName.Idle,
+			new BotEntityIdlingState(this, animations[BotEntityStateName.Idle])
+		);
+		stateMachine.add(
+			BotEntityStateName.Walking,
+			new BotEntityWalkingState(this, animations[BotEntityStateName.Walking])
+		);
+
+		stateMachine.change(BotEntityStateName.Idle, {});
+
+		return stateMachine;
+	}
 }

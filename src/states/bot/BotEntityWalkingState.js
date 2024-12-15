@@ -10,6 +10,7 @@ import Direction from '../../enums/Direction.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
 import { timer } from '../../globals.js';
 import Room from '../../objects/Room.js';
+import BotEntityStateName from '../../enums/BotEntityStateName.js';
 
 export default class BotEntityWalkingState extends State {
 	static IDLE_CHANCE = 0.5;
@@ -52,8 +53,8 @@ export default class BotEntityWalkingState extends State {
 	 * Otherwise, start the movement timer again.
 	 */
 	decideMovement() {
-		if (didSucceedChance(BotEntityWalkingState.IDLE_CHANCE)) {
-			this.enemy.changeState(BotEntityWalkingState.Idle);
+		if (didSucceedPercentChance(BotEntityWalkingState.IDLE_CHANCE)) {
+			this.enemy.changeState(BotEntityStateName.Idle, {});
 		} else {
 			this.reset();
 			this.startTimer();

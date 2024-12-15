@@ -2,6 +2,7 @@ import Animation from '../../../../lib/Animation.js';
 import { getRandomPositiveInteger } from '../../../../lib/Random.js';
 import State from '../../../../lib/State.js';
 import Enemy from '../../entities/Enemies/Enemy.js';
+import BotEntityStateName from '../../enums/BotEntityStateName.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
 import { timer } from '../../globals.js';
 
@@ -38,6 +39,6 @@ export default class BotEntityIdlingState extends State {
 	async startTimer() {
 		await timer.wait(this.idleDuration);
 
-		this.entity.changeState(EnemyStateName.Walking);
+		this.entity.changeState(BotEntityStateName.Walking, {});
 	}
 }

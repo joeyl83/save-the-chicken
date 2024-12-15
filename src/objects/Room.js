@@ -180,7 +180,7 @@ export default class Room {
 			}
 
 			if (entity.didCollideWithEntity(this.player.swordHitbox)) {
-				entity.receiveDamage(this.player.damage);
+				//entity.receiveDamage(this.player.damage);
 			}
 
 			if (
