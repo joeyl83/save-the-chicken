@@ -26,7 +26,7 @@ export default class PlayState extends State {
 		this.dungeon.update(dt);
 		timer.update(dt);
 
-		if (this.player.isDead) {
+		if (this.player.isDead || this.dungeon.currentRoom.chicken.isDead) {
 			stateMachine.change(GameStateName.Transition, {
 				fromState: this,
 				toState: stateMachine.states[GameStateName.GameOver],

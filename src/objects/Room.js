@@ -90,7 +90,7 @@ export default class Room {
 		this.adjacentOffset = new Vector();
 
 		this.isShifting = isShifting;
-	} 
+	}
 
 	update(dt) {
 		this.renderQueue = this.buildRenderQueue();
@@ -180,7 +180,7 @@ export default class Room {
 					if (object.isCollidable) {
 						object.onCollision(entity);
 					}
-					else if (object.isConsumable){
+					else if (object.isConsumable) {
 						object.onConsume(entity);
 					}
 				}
@@ -193,6 +193,10 @@ export default class Room {
 
 			if (entity.didCollideWithEntity(this.player.swordHitbox)) {
 				entity.receiveDamage(this.player.damage);
+			}
+
+			if (!(entity instanceof Chicken) && entity.didCollideWithEntity(this.chicken.hitbox)) {
+				this.chicken.receiveDamage(entity.damage);
 			}
 
 			if (
@@ -230,7 +234,7 @@ export default class Room {
 		for (let y = 0; y < Room.HEIGHT; y++) {
 			for (let x = 0; x < Room.WIDTH; x++) {
 				const tile = this.getTile(x, y);
-				if(tile){
+				if (tile) {
 					tile.render(x + (Room.RENDER_OFFSET_X / Tile.TILE_SIZE), y + (Room.RENDER_OFFSET_Y / Tile.TILE_SIZE))
 				}
 			}
@@ -280,9 +284,9 @@ export default class Room {
 					} else {
 						tileId =
 							Room.TILE_LEFT_WALLS[
-								Math.floor(
-									Math.random() * Room.TILE_LEFT_WALLS.length
-								)
+							Math.floor(
+								Math.random() * Room.TILE_LEFT_WALLS.length
+							)
 							];
 					}
 				} else if (x === this.dimensions.x - 1) {
@@ -294,9 +298,9 @@ export default class Room {
 					} else {
 						tileId =
 							Room.TILE_RIGHT_WALLS[
-								Math.floor(
-									Math.random() * Room.TILE_RIGHT_WALLS.length
-								)
+							Math.floor(
+								Math.random() * Room.TILE_RIGHT_WALLS.length
+							)
 							];
 					}
 				} else if (y === 0) {
@@ -308,9 +312,9 @@ export default class Room {
 					} else {
 						tileId =
 							Room.TILE_TOP_WALLS[
-								Math.floor(
-									Math.random() * Room.TILE_TOP_WALLS.length
-								)
+							Math.floor(
+								Math.random() * Room.TILE_TOP_WALLS.length
+							)
 							];
 					}
 				} else if (y === this.dimensions.y - 1) {
@@ -322,16 +326,16 @@ export default class Room {
 					} else {
 						tileId =
 							Room.TILE_BOTTOM_WALLS[
-								Math.floor(
-									Math.random() *
-										Room.TILE_BOTTOM_WALLS.length
-								)
+							Math.floor(
+								Math.random() *
+								Room.TILE_BOTTOM_WALLS.length
+							)
 							];
 					}
 				} else {
 					tileId =
 						Room.TILE_FLOORS[
-							Math.floor(Math.random() * Room.TILE_FLOORS.length)
+						Math.floor(Math.random() * Room.TILE_FLOORS.length)
 						];
 				}
 
