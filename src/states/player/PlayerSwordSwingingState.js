@@ -20,17 +20,17 @@ export default class PlayerSwordSwingingState extends State {
 		this.player = player;
 
 		this.animation = {
-			[Direction.Up]: new Animation([4, 5, 6, 7], 0.1, 1),
-			[Direction.Down]: new Animation([0, 1, 2, 3], 0.1, 1),
-			[Direction.Left]: new Animation([12, 13, 14, 15], 0.1, 1),
-			[Direction.Right]: new Animation([8, 9, 10, 11], 0.1, 1),
+			[Direction.Up]: new Animation([48, 49, 50, 51], 0.1, 1),
+			[Direction.Down]: new Animation([36, 37, 38, 39], 0.1, 1),
+			[Direction.Left]: new Animation([42, 43, 44, 45], 0.1, 1),
+			[Direction.Right]: new Animation([42, 43, 44, 45], 0.1, 1),
 		};
 	}
 
 	enter() {
-		sounds.play(SoundName.Sword);
+		//sounds.play(SoundName.Sword);
 		this.player.positionOffset = { x: -Player.WIDTH / 2, y: 0 };
-		this.player.sprites = this.player.swordSwingingSprites;
+		this.player.sprites = this.player.mainSprites;
 		this.player.currentAnimation = this.animation[this.player.direction];
 	}
 
