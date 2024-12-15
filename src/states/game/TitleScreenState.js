@@ -46,12 +46,12 @@ export default class TitleScreenState extends State {
 	
 		const text = 'Save the Chicken';
 		const centerX = CANVAS_WIDTH / 2;
-		const centerY = CANVAS_HEIGHT / 2.5 + 110;
-		const radius = 190; // Radius of the arc
+		const centerY = CANVAS_HEIGHT / 2.5 + 30;
+		const radius = 50; // Radius of the arc
 		const angleStep = Math.PI / text.length;
 		const startAngle = -Math.PI / 2 - (angleStep * text.length) / 2;
 	
-		context.font = '60px Save the Chicken';
+		context.font = '20px Save the Chicken';
 		context.fillStyle = 'white';
 		context.textBaseline = 'middle';
 		context.textAlign = 'center';
@@ -70,11 +70,11 @@ export default class TitleScreenState extends State {
 			context.restore();
 		}
 	
-		context.font = '30px Save the Chicken';
+		context.font = '10px Save the Chicken';
 		context.fillText(
 			'press enter to begin',
 			CANVAS_WIDTH / 2,
-			CANVAS_HEIGHT - 90
+			CANVAS_HEIGHT - 30
 		);
 	}
 }
