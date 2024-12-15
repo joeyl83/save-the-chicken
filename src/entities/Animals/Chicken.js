@@ -86,6 +86,7 @@ import BotEntityStateName from "../../enums/BotEntityStateName.js";
 import BotEntityIdlingState from "../../states/bot/BotEntityIdlingState.js";
 import BotEntityWalkingState from "../../states/bot/BotEntityWalkingState.js";
 import Direction from "../../enums/Direction.js";
+import { getRandomPositiveInteger } from "../../../lib/Random.js";
 
 export default class Chicken extends BotEntity {
     static WIDTH = 16;
@@ -142,6 +143,7 @@ export default class Chicken extends BotEntity {
     }
 
     getRandomDirection() {
+		return getRandomPositiveInteger(0, 3);
     }
 
 	update(dt) {
