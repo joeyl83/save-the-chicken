@@ -9,7 +9,8 @@ const ImageName = {
 	Switches: 'switches',
 	Pots: 'pots',
 	PlayerLift: 'player_lift',
-	PlayerCarry: 'player_carry'
+	PlayerCarry: 'player_carry',
+	Chicken: 'chicken'
 };
 
 export default ImageName;

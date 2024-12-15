@@ -81,12 +81,12 @@ export default class Player extends GameEntity {
 		 * the player's dimensions and position to be used to detect collisions.
 		 */
 		this.hitboxOffsets = new Hitbox(
-			3,
-			Player.HEIGHT,
+			10,
+			Player.HEIGHT - 3,
 			-6,
 			-Player.HEIGHT + 6
 		);
-		this.position.x = Room.CENTER_X - Player.WIDTH / 2;
+		this.position.x = Room.LEFT_EDGE + 15;
 		this.position.y = Room.CENTER_Y - Player.HEIGHT / 2;
 		this.dimensions.x = Player.WIDTH;
 		this.dimensions.y = Player.HEIGHT;
@@ -116,7 +116,7 @@ export default class Player extends GameEntity {
 	}
 
 	reset() {
-		this.position.x = Room.CENTER_X - Player.WIDTH / 2;
+		this.position.x = Room.LEFT_EDGE + 15;
 		this.position.y = Room.CENTER_Y - Player.HEIGHT / 2;
 		this.health = Player.MAX_HEALTH;
 		this.isDead = false;

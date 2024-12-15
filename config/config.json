@@ -17,6 +17,12 @@
 			"path": "./assets/images/player_sprites.png",
 			"width": 192,
 			"height": 320
+		},
+		{
+			"name": "chicken",
+			"path": "./assets/images/chicken_sprites.png",
+			"width": 64,
+			"height": 64
 		}
 	],
 	"fonts": [

@@ -12,6 +12,7 @@ import ImageName from '../enums/ImageName.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, images } from '../globals.js';
 import Door from './Door.js';
 import Tile from './Tile.js';
+import Chicken from '../entities/Animals/Chicken.js';
 //import Heart from './Heart.js';
 
 export default class Room {
@@ -57,6 +58,7 @@ export default class Room {
 	 */
 	constructor(player, mapDefinition, isShifting = false) {
 		this.player = player;
+		this.chicken = new Chicken(player);
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
 			images.get(ImageName.Tiles),
@@ -358,6 +360,7 @@ export default class Room {
 		// }
 
 		entities.push(this.player);
+		entities.push(this.chicken);
 
 		return entities;
 	}

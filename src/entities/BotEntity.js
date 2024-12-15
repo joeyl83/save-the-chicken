@@ -1,6 +1,9 @@
+import GameEntity from "./GameEntity.js"
+
 export default class BotEntity extends GameEntity{
-    constructor(room){
-        this.room = room
+    constructor(){
+        super();
+        //this.room = room
     }
 
     update(dt){
@@ -8,7 +11,7 @@ export default class BotEntity extends GameEntity{
     }
 
     render(){
-
+        super.render()
     }
 
     receiveDamage(){
