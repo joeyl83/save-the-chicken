@@ -41,6 +41,12 @@
 			"path": "./assets/images/skeleton_sprites.png",
 			"width": 192,
 			"height": 320
+		},
+		{
+			"name": "objects",
+			"path": "./assets/images/dungeon_object_sprites.png",
+			"width": 192,
+			"height": 256
 		}
 	],
 	"fonts": [

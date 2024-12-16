@@ -1,5 +1,5 @@
 import GameEntity from './GameEntity.js';
-import { context, images, sounds, timer, debug, DEBUG } from '../globals.js';
+import { context, images, sounds, timer, debug, DEBUG, input } from '../globals.js';
 import StateMachine from '../../lib/StateMachine.js';
 import PlayerWalkingState from './../states/player/PlayerWalkingState.js';
 import PlayerSwordSwingingState from './../states/player/PlayerSwordSwingingState.js';
@@ -19,6 +19,7 @@ import Chicken from './Animals/Chicken.js';
 import Skeleton from './Enemies/Skeleton.js';
 import Slime from './Enemies/Slime.js';
 import Timer from '../../lib/Timer.js';
+import Input from '../../lib/Input.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16;
@@ -183,5 +184,11 @@ export default class Player extends GameEntity {
 		};
 
 		return timer.addTask(action, interval, duration, callback);
+	}
+
+	checkForOpenChest(chest){
+		if(input.isKeyPressed(Input.KEYS.ENTER)){
+			chest.open();
+		}
 	}
 }

@@ -90,7 +90,6 @@ export default class Chicken extends BotEntity {
 	
 		this.currentAnimation.update(dt);
 		this.timer.update(dt)
-		console.log(this.isHeld);
 	}
 
 	render() {

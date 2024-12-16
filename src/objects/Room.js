@@ -15,6 +15,7 @@ import Tile from './Tile.js';
 import Chicken from '../entities/Animals/Chicken.js';
 import Slime from '../entities/Enemies/Slime.js';
 import Skeleton from '../entities/Enemies/Skeleton.js';
+import Chest from './Chest.js';
 //import Heart from './Heart.js';
 
 export default class Room {
@@ -82,9 +83,8 @@ export default class Room {
 		this.tiles = Room.generateTiles(mapDefinition, this.sprites);
 		this.entities = this.generateEntities();
 		// this.doorways = this.generateDoorways();
-		// this.objects = this.generateObjects();
+		this.objects = this.generateObjects();
 		this.doorways = [];
-		this.objects = [];
 		this.renderQueue = this.buildRenderQueue();
 
 		// Used for drawing when this room is the next room, adjacent to the active.
@@ -185,6 +185,10 @@ export default class Room {
 						object.onConsume(entity);
 					}
 				}
+
+				if(object instanceof Chest || this.player.didCollideWithEntity(object.hitbox)){
+					this.player.checkForOpenChest(object);
+				}
 			});
 
 			// Since the player is technically always colliding with itself, skip it.
@@ -221,7 +225,7 @@ export default class Room {
 			// 		object.break();
 			// 	}
 			// }
-			// object.update(dt);
+			object.update(dt);
 		});
 	}
 
@@ -394,6 +398,15 @@ export default class Room {
 	generateObjects() {
 		const objects = [];
 
+		objects.push(
+			new Chest(
+				new Vector(Chest.WIDTH, Chest.HEIGHT),
+				new Vector(Room.CENTER_X, Room.CENTER_Y),
+				this, 
+				null
+			)
+		)
+
 		// objects.push(
 		// 	new Switch(
 		// 		new Vector(Switch.WIDTH, Switch.HEIGHT),
@@ -445,7 +458,7 @@ export default class Room {
 		// 	)
 		// );
 
-		objects.push(...this.doorways);
+		//objects.push(...this.doorways);
 
 		return objects;
 	}

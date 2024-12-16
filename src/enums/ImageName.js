@@ -14,7 +14,8 @@ const ImageName = {
 	PlayerCarry: 'player_carry',
 	Chicken: 'chicken',
 	Slime: 'slime',
-	Skeleton: 'skeleton'
+	Skeleton: 'skeleton',
+	Objects: 'objects'
 };
 
 export default ImageName;
