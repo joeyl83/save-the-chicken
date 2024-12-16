@@ -5,6 +5,7 @@ import ImageName from "../enums/ImageName.js";
 import { context, DEBUG, images } from "../globals.js";
 import GameObject from "./GameObject.js";
 import Mushroom from "./Mushroom.js";
+import Player from "../entities/Player.js";
 
 export default class Carrot extends GameObject{
 	static WIDTH = 16;
@@ -41,10 +42,19 @@ export default class Carrot extends GameObject{
     }
 
     render(offset = { x: 0, y: 0}){
-        super.render(offset);
+		if(!this.wasConsumed){
+			super.render(offset);
 		
-		if(DEBUG){
-			this.hitbox.render(context);
+			if(DEBUG){
+				this.hitbox.render(context);
+			}
 		}
     }
+
+	onConsume(consumer) {
+		if (consumer instanceof Player && !this.wasConsumed) {
+            super.onConsume(consumer);
+			this.room.player.health = Math.min(this.room.player.totalHealth, this.room.player.health + 2);
+		}
+	}
 }
