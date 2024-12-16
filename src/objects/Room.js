@@ -19,6 +19,7 @@ import Chest from './Chest.js';
 import Mushroom from './Mushroom.js';
 import Carrot from './Carrot.js';
 import ObjectName from '../enums/ObjectName.js';
+import Wall from './Wall.js';
 
 export default class Room {
 	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -431,6 +432,14 @@ export default class Room {
 			new Door(
 				new Vector(Door.WIDTH, Door.HEIGHT),
 				new Vector(Room.RIGHT_EDGE - 20, Room.CENTER_Y),
+				this
+			)
+		)
+
+		objects.push(
+			new Wall(
+				new Vector(Wall.WIDTH, Wall.HEIGHT),
+				new Vector(Room.CENTER_X, Room.TOP_EDGE + 20),
 				this
 			)
 		)

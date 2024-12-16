@@ -47,4 +47,4 @@ export const debug = new Debug();
 
 images.load(assetDefinition.images);
 
-export const DEBUG = true;
+export const DEBUG = false;
