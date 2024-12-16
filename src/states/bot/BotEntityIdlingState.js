@@ -30,10 +30,7 @@ export default class BotEntityIdlingState extends State {
 			BotEntityIdlingState.MOVE_DURATION_MAX
 		);
 
-		if(this.entity.isHeld != true)
-		{
-			this.startTimer();
-		}
+		this.startTimer();
 	}
 
 	update(dt) {}
@@ -41,6 +38,8 @@ export default class BotEntityIdlingState extends State {
 	async startTimer() {
 		await timer.wait(this.idleDuration);
 
-		this.entity.changeState(BotEntityStateName.Walking, {});
+		if(this.entity.isHeld != true){
+			this.entity.changeState(BotEntityStateName.Walking, {});
+		}
 	}
 }

@@ -36,8 +36,6 @@ export default class PlayerCarryingIdling extends State {
 	update() {
 		this.checkForMovement();
         this.checkForThrow();
-
-		console.log(this.player.throwCooldown)
 	}
 
 	checkForMovement() {
@@ -67,11 +65,11 @@ export default class PlayerCarryingIdling extends State {
 
             if(this.player.direction == Direction.Up || this.player.direction == Direction.Down){
                 this.player.chicken.timer.tween(this.player.chicken.position, 
-                    { y: this.player.chicken.position.y + 80 * multiplier }, 0.2);
+                    { y: this.player.chicken.position.y + 10 * multiplier }, 0.2);
             }
             else{
                 this.player.chicken.timer.tween(this.player.chicken.position, 
-                    { x: this.player.chicken.position.x + 80 * multiplier }, 0.2);
+                    { x: this.player.chicken.position.x + 10 * multiplier }, 0.2);
             }
 
 			//this.player.chicken.canHurtEnemies = true;
@@ -80,6 +78,8 @@ export default class PlayerCarryingIdling extends State {
             //this.player.chicken.resetHitbox();
 
             this.player.changeState(PlayerStateName.Idle)
+			this.player.chicken.isHeld = false;
+			this.player.chicken.stateMachine.currentState.startTimer();
         }
     }
 }
