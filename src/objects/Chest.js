@@ -43,16 +43,6 @@ export default class Chest extends GameObject{
 
     update(dt){
         super.update(dt);
-        if(this.openAnimation.isOpening){
-            this.openAnimation.update(dt)
-            this.currentFrame = this.openAnimation.getCurrentFrame();
-        }
-
-        if(this.openAnimation.isDone() && this.isOpening){
-            this.isOpening = false;
-            this.isOpened = true;
-            this.currentFrame = 13;
-        }
     }
 
     render(offset = { x: 0, y: 0}){

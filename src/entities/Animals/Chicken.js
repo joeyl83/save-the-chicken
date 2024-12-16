@@ -105,7 +105,7 @@ export default class Chicken extends BotEntity {
 	}
 	
     receiveDamage(damage, enemy) {
-		if(enemy instanceof Slime || enemy instanceof Skeleton){
+		if((enemy instanceof Slime || enemy instanceof Skeleton) && !this.isHeld){
 			this.health -= damage;
 			if (this.health <= 0) {
 				this.isDead = true;

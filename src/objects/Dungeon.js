@@ -24,10 +24,13 @@ export default class Dungeon {
 	constructor(player, mapDefinition) {
 		this.player = player;
 
+		this.mapDefinition = mapDefinition
+
 		// Current room the player is in.
 		this.currentRoom = new Room(player, mapDefinition);
 
 		// Room we're moving the camera to during a shift and becomes active room afterwards.
+		//this.nextRoom = new Room(player, mapDefinition);
 		this.nextRoom = null;
 
         this.rooms = []
@@ -105,7 +108,7 @@ export default class Dungeon {
 	}
 
 	prepareRoomAndPlayerForShift(nextRoomPosition) {
-		this.nextRoom = new Room(this.player, this.isShifting);
+		this.nextRoom = new Room(this.player, this.mapDefinition, this.isShifting);
 
 		this.nextRoom.openDoors();
 		this.nextRoom.adjacentOffset.set(

@@ -426,59 +426,15 @@ export default class Room {
 			)
 		);
 
+		objects.push(
+			new Door(
+				new Vector(Door.WIDTH, Door.HEIGHT),
+				new Vector(Room.RIGHT_EDGE - 20, Room.CENTER_Y),
+				this
+			)
+		)
 
-		// objects.push(
-		// 	new Switch(
-		// 		new Vector(Switch.WIDTH, Switch.HEIGHT),
-		// 		new Vector(
-		// 			getRandomPositiveInteger(
-		// 				Room.LEFT_EDGE + Switch.WIDTH,
-		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
-		// 			),
-		// 			getRandomPositiveInteger(
-		// 				Room.TOP_EDGE + Switch.HEIGHT,
-		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-		// 			)
-		// 		),
-		// 		this
-		// 	)
-		// );
 
-		// objects.push(
-		// 	new Pot(
-		// 		new Vector(Pot.WIDTH, Pot.HEIGHT),
-		// 		new Vector(
-		// 			getRandomPositiveInteger(
-		// 				Room.LEFT_EDGE + Switch.WIDTH,
-		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
-		// 			),
-		// 			getRandomPositiveInteger(
-		// 				Room.TOP_EDGE + Switch.HEIGHT,
-		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-		// 			)
-		// 		),
-		// 		this
-		// 	)
-		// );
-
-		// objects.push(
-		// 	new Pot(
-		// 		new Vector(Pot.WIDTH, Pot.HEIGHT),
-		// 		new Vector(
-		// 			getRandomPositiveInteger(
-		// 				Room.LEFT_EDGE + Switch.WIDTH,
-		// 				Room.RIGHT_EDGE - Switch.WIDTH * 2
-		// 			),
-		// 			getRandomPositiveInteger(
-		// 				Room.TOP_EDGE + Switch.HEIGHT,
-		// 				Room.BOTTOM_EDGE - Switch.HEIGHT * 2
-		// 			)
-		// 		),
-		// 		this
-		// 	)
-		// );
-
-		//objects.push(...this.doorways);
 
 		return objects;
 	}
