@@ -20,6 +20,7 @@ import Skeleton from './Enemies/Skeleton.js';
 import Slime from './Enemies/Slime.js';
 import Timer from '../../lib/Timer.js';
 import Input from '../../lib/Input.js';
+import ProgressBar from '../ui/ProgressBar.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16;
@@ -43,7 +44,7 @@ export default class Player extends GameEntity {
 	 * and will collide into objects that are collidable.
 	 */
 	constructor() {
-		super();
+		super({ health: Player.MAX_HEALTH, totalHealth: Player.MAX_HEALTH});
 
 		this.chicken = null
 		this.mainSprites = Sprite.generateSpritesFromSpriteSheet(
@@ -97,8 +98,8 @@ export default class Player extends GameEntity {
 		this.dimensions.x = Player.WIDTH;
 		this.dimensions.y = Player.HEIGHT;
 		this.speed = Player.MAX_SPEED;
-		this.totalHealth = Player.MAX_HEALTH;
-		this.health = Player.MAX_HEALTH;
+		//this.totalHealth = Player.MAX_HEALTH;
+		//this.health = Player.MAX_HEALTH;
 		this.isInvulnerable = false;
 		this.alpha = 1;
 		this.invulnerabilityTimer = null;
@@ -106,6 +107,7 @@ export default class Player extends GameEntity {
 		this.canLift = false;
 		this.throwCooldown = false;
 		this.timer = new Timer();
+		this.healthBar = new ProgressBar(this.position.x, this.position.y + 30, this.dimensions.x * 2, 5, this.health, this.health);
 	}
 
 	render() {
@@ -120,11 +122,14 @@ export default class Player extends GameEntity {
 		if (DEBUG) {
 			this.swordHitbox.render(context);
 		}
+
+		this.healthBar.render();
 	}
 
 	update(dt){
 		super.update(dt);
 		this.timer.update(dt);
+		this.updateHealthBar();
 	}
 
 	reset() {
@@ -189,6 +194,14 @@ export default class Player extends GameEntity {
 	checkForOpenChest(chest){
 		if(input.isKeyPressed(Input.KEYS.ENTER)){
 			chest.open();
+		}
+	}
+
+	updateHealthBar(){
+		this.healthBar.x = this.position.x;
+		this.healthBar.y = this.position.y + 30;
+		if(this.health != this.healthBar.value){
+			this.healthBar.updateValue(this.health);
 		}
 	}
 }
