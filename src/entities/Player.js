@@ -107,7 +107,7 @@ export default class Player extends GameEntity {
 		this.canLift = false;
 		this.throwCooldown = false;
 		this.timer = new Timer();
-		this.healthBar = new ProgressBar(this.position.x, this.position.y + 30, this.dimensions.x * 2, 5, this.health, this.health);
+		this.healthBar = new ProgressBar(this.position.x, this.position.y + 27, this.dimensions.x * 2, 5, this.health, this.health);
 	}
 
 	render() {
@@ -199,7 +199,7 @@ export default class Player extends GameEntity {
 
 	updateHealthBar(){
 		this.healthBar.x = this.position.x;
-		this.healthBar.y = this.position.y + 30;
+		this.healthBar.y = this.position.y + 27;
 		if(this.health != this.healthBar.value){
 			this.healthBar.updateValue(this.health);
 		}

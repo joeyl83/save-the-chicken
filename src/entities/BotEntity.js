@@ -1,9 +1,10 @@
 import GameEntity from "./GameEntity.js"
+import { timer } from "../globals.js";
 
 export default class BotEntity extends GameEntity{
     constructor(){
         super();
-        //this.room = room
+        this.damageCooldown = false;
     }
 
     update(dt){
@@ -14,7 +15,17 @@ export default class BotEntity extends GameEntity{
         super.render()
     }
 
-    receiveDamage(){
-        
+    receiveDamage(damage){
+        if(!this.damageCooldown){
+			this.health -= damage;
+		//sounds.play(SoundName.HitEnemy);
+		if (this.health <= 0) {
+            this.isDead = true;
+        }
+
+		this.damageCooldown = true;
+
+		timer.addTask(() => {}, 0.2, 0.2, () => { this.damageCooldown = false})
+		}
     }
 }

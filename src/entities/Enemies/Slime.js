@@ -2,7 +2,7 @@ import BotEntity from "../BotEntity.js";
 import Room from "../../objects/Room.js";
 import ImageName from "../../enums/ImageName.js";
 import Sprite from "../../../lib/Sprite.js";
-import { images, context, DEBUG } from "../../globals.js";
+import { images, context, DEBUG, timer } from "../../globals.js";
 import Hitbox from "../../../lib/Hitbox.js";
 import Animation from "../../../lib/Animation.js";
 import Player from "../Player.js";
@@ -12,6 +12,7 @@ import BotEntityIdlingState from "../../states/bot/BotEntityIdlingState.js";
 import BotEntityWalkingState from "../../states/bot/BotEntityWalkingState.js";
 import Direction from "../../enums/Direction.js";
 import { getRandomPositiveInteger } from "../../../lib/Random.js";
+import ProgressBar from "../../ui/ProgressBar.js";
 
 export default class Slime extends BotEntity {
     static WIDTH = 16;
@@ -19,7 +20,7 @@ export default class Slime extends BotEntity {
     static SPRITE_WIDTH = 32;
     static SPRITE_LENGTH = 32;
     static MAX_SPEED = 100;
-    static MAX_HEALTH = 1;
+    static MAX_HEALTH = 2;
 
     constructor(player) {
         super();
@@ -72,6 +73,9 @@ export default class Slime extends BotEntity {
 		this.stateMachine = this.initializeStateMachine(animations);
 
         this.direction = this.getRandomDirection();
+
+		this.healthBar = new ProgressBar(this.position.x, this.position.y + 27, this.dimensions.x * 2, 5, this.health, this.health);
+		this.showHealthBar = false;
     }
 
     getRandomDirection() {
@@ -86,6 +90,8 @@ export default class Slime extends BotEntity {
 		}
 	
 		this.currentAnimation.update(dt);
+
+		this.updateHealthBar();
 	}
 
 	render() {
@@ -96,13 +102,17 @@ export default class Slime extends BotEntity {
 		super.render(this.positionOffset);	//
 
 		context.restore();
+
+		if(this.showHealthBar){
+			this.healthBar.render();
+		}
 	}
 
     receiveDamage(damage) {
-        this.health -= damage;
-        if (this.health <= 0) {
-            this.isDead = true;
-        }
+        super.receiveDamage(damage)
+
+		this.showHealthBar = true;
+		timer.addTask(() => {}, 2.5, 2.5, () => { this.showHealthBar = false})
     }
 
 	initializeStateMachine(animations) {
@@ -120,5 +130,13 @@ export default class Slime extends BotEntity {
 		stateMachine.change(BotEntityStateName.Idle, {});
 
 		return stateMachine;
+	}
+
+	updateHealthBar(){
+		this.healthBar.x = this.position.x;
+		this.healthBar.y = this.position.y + 27;
+		if(this.health != this.healthBar.value){
+			this.healthBar.updateValue(this.health);
+		}
 	}
 }

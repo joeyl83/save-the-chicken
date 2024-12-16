@@ -2,12 +2,13 @@ import { getRandomPositiveInteger } from '../../../lib/Random.js';
 import StateMachine from '../../../lib/StateMachine.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
 import SoundName from '../../enums/SoundName.js';
-import { sounds } from '../../globals.js';
+import { sounds, timer } from '../../globals.js';
 import Room from '../../objects/Room.js';
 import Tile from '../../objects/Tile.js';
 import BotEntityIdlingState from '../../states/bot/BotEntityIdlingState.js';
 import BotEntityWalkingState from '../../states/bot/BotEntityWalkingState.js';
 import GameEntity from '../GameEntity.js';
+import ProgressBar from '../../ui/ProgressBar.js';
 
 export default class Enemy extends GameEntity {
 	static WIDTH = 16;
@@ -33,13 +34,12 @@ export default class Enemy extends GameEntity {
 		this.dimensions.y = Enemy.HEIGHT;
 		this.room = room;
         this.type = type;
+
+		this.damageCooldown = false;
 	}
 
 	receiveDamage(damage) {
-		this.health -= damage;
-		sounds.play(SoundName.HitEnemy);
-
-		this.room.spawnHeart(this.position);
+		
 	}
 
 	initializeStateMachine(animations) {
