@@ -61,6 +61,7 @@ export default class Room {
 	constructor(player, mapDefinition, isShifting = false) {
 		this.player = player;
 		this.chicken = new Chicken(player);
+		this.player.chicken = this.chicken;
 		this.slimes = [];
 		for (let i = 0; i < 5; i++) {
 			this.slimes.push(new Slime(player));

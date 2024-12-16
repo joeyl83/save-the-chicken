@@ -30,7 +30,10 @@ export default class BotEntityIdlingState extends State {
 			BotEntityIdlingState.MOVE_DURATION_MAX
 		);
 
-		this.startTimer();
+		if(this.entity.isHeld != true)
+		{
+			this.startTimer();
+		}
 	}
 
 	update(dt) {}

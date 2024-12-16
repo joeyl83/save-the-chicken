@@ -59,9 +59,9 @@ export default class PlayerIdlingState extends State {
 	}
 
 	checkForLift(){
-		if(this.player.canLift && input.isKeyPressed(Input.KEYS.ENTER) && this.player.pot != null){
-			this.player.changeState(PlayerStateName.Lifting);
-			this.player.pot.initializeLift(this.player);
+		if(this.player.didCollideWithEntity(this.player.chicken.hitbox) && input.isKeyPressed(Input.KEYS.ENTER)){
+			this.player.changeState(PlayerStateName.CarryingIdling);
+			this.player.chicken.initializeLift(this.player);
 		}
 	}
 }

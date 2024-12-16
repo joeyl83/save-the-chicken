@@ -19,6 +19,12 @@
 			"height": 320
 		},
 		{
+			"name": "player_carry",
+			"path": "./assets/images/carry_player_sprites.png",
+			"width": 192,
+			"height": 320
+		},
+		{
 			"name": "chicken",
 			"path": "./assets/images/chicken_sprites.png",
 			"width": 64,

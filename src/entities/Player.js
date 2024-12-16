@@ -18,6 +18,7 @@ import PlayerStateName from '../enums/PlayerStateName.js';
 import Chicken from './Animals/Chicken.js';
 import Skeleton from './Enemies/Skeleton.js';
 import Slime from './Enemies/Slime.js';
+import Timer from '../../lib/Timer.js';
 
 export default class Player extends GameEntity {
 	static WIDTH = 16;
@@ -28,7 +29,7 @@ export default class Player extends GameEntity {
 	static SWORD_SWINGING_SPRITE_HEIGHT = 32;
 	static LIFTING_SPRITE_WIDTH = 16;
 	static LIFTING_SPRITE_HEIGHT = 32;
-	static CARRYING_SPRITE_WIDTH = 16;
+	static CARRYING_SPRITE_WIDTH = 32;
 	static CARRYING_SPRITE_HEIGHT = 32;
 	static INVULNERABLE_DURATION = 1.5;
 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
@@ -43,6 +44,7 @@ export default class Player extends GameEntity {
 	constructor() {
 		super();
 
+		this.chicken = null
 		this.mainSprites = Sprite.generateSpritesFromSpriteSheet(
 			images.get(ImageName.Player),
 			Player.MAIN_SPRITE_WIDTH,
@@ -58,11 +60,11 @@ export default class Player extends GameEntity {
 		// 	Player.LIFTING_SPRITE_WIDTH,
 		// 	Player.LIFTING_SPRITE_HEIGHT
 		// );
-		// this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.PlayerCarry),
-		// 	Player.CARRYING_SPRITE_WIDTH,
-		// 	Player.CARRYING_SPRITE_HEIGHT
-		// )
+		this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.PlayerCarry),
+			Player.CARRYING_SPRITE_WIDTH,
+			Player.CARRYING_SPRITE_HEIGHT
+		)
 
 		this.sprites = this.mainSprites;
 
@@ -101,7 +103,8 @@ export default class Player extends GameEntity {
 		this.invulnerabilityTimer = null;
 		this.stateMachine = this.initializeStateMachine();
 		this.canLift = false;
-		this.pot = null;
+		this.throwCooldown = false;
+		this.timer = new Timer();
 	}
 
 	render() {
@@ -116,6 +119,11 @@ export default class Player extends GameEntity {
 		if (DEBUG) {
 			this.swordHitbox.render(context);
 		}
+	}
+
+	update(dt){
+		super.update(dt);
+		this.timer.update(dt);
 	}
 
 	reset() {

@@ -100,4 +100,11 @@ export default class PlayerWalkingState extends State {
 			this.player.pot.initializeLift(this.player);
 		}
 	}
+
+	checkForLift(){
+		if(this.player.didCollideWithEntity(this.player.chicken.hitbox) && input.isKeyPressed(Input.KEYS.ENTER)){
+			this.player.changeState(PlayerStateName.CarryingIdling);
+			this.player.chicken.initializeLift(this.player);
+		}
+	}
 }

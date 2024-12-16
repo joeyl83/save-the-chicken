@@ -18,21 +18,26 @@ export default class PlayerCarryingIdling extends State {
 
 		this.player = player;
 		this.animation = {
-			[Direction.Up]: new Animation([8], 1),
+			[Direction.Up]: new Animation([12], 1),
 			[Direction.Down]: new Animation([0], 1),
-			[Direction.Left]: new Animation([12], 1),
-			[Direction.Right]: new Animation([4], 1),
+			[Direction.Left]: new Animation([6], 1),
+			[Direction.Right]: new Animation([6], 1),
 		};
 	}
 
 	enter() {
 		this.player.sprites = this.player.carryingSprites;
 		this.player.currentAnimation = this.animation[this.player.direction];
+
+		this.player.throwCooldown = true;
+		this.player.timer.addTask(() => {}, 0.1, 0.1, () => { this.player.throwCooldown = false})
 	}
 
 	update() {
 		this.checkForMovement();
         this.checkForThrow();
+
+		console.log(this.player.throwCooldown)
 	}
 
 	checkForMovement() {
@@ -52,29 +57,29 @@ export default class PlayerCarryingIdling extends State {
 	}
 
     checkForThrow(){
-        if(input.isKeyPressed(Input.KEYS.ENTER)){
-            this.player.pot.timer.addTask(() => {}, 0.07, 0.07, () => {this.player.pot.updateHitBox = true;})
-
+        if(input.isKeyPressed(Input.KEYS.ENTER) && !this.player.throwCooldown){
+            //this.player.pot.timer.addTask(() => {}, 0.07, 0.07, () => {this.player.pot.updateHitBox = true;})
+			this.player.chicken.isHeld = false;
             let multiplier = 1;
             if(this.player.direction == Direction.Up || this.player.direction == Direction.Left){
                 multiplier = -1;
             }
 
             if(this.player.direction == Direction.Up || this.player.direction == Direction.Down){
-                this.player.pot.timer.tween(this.player.pot.position, 
-                    { y: this.player.pot.position.y + 80 * multiplier }, 0.2);
+                this.player.chicken.timer.tween(this.player.chicken.position, 
+                    { y: this.player.chicken.position.y + 80 * multiplier }, 0.2);
             }
             else{
-                this.player.pot.timer.tween(this.player.pot.position, 
-                    { x: this.player.pot.position.x + 80 * multiplier }, 0.2);
+                this.player.chicken.timer.tween(this.player.chicken.position, 
+                    { x: this.player.chicken.position.x + 80 * multiplier }, 0.2);
             }
 
-			this.player.pot.canHurtEnemies = true;
-			this.player.pot.timer.addTask(() => {}, 0.2, 0.2, () => { this.player.pot.canHurtEnemies = false});
+			//this.player.chicken.canHurtEnemies = true;
+			//this.player.chicken.timer.addTask(() => {}, 0.2, 0.2, () => { this.player.chicken.canHurtEnemies = false});
 
-            this.player.pot.resetHitbox();
+            //this.player.chicken.resetHitbox();
 
-            this.player.changeState(PlayerStateName.Throwing)
+            this.player.changeState(PlayerStateName.Idle)
         }
     }
 }

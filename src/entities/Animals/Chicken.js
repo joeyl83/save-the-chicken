@@ -1,78 +1,3 @@
-// import BotEntity from "../BotEntity.js";
-// import Room from "../../objects/Room.js";
-// import ImageName from "../../enums/ImageName.js";
-// import Sprite from "../../../lib/Sprite.js";
-// import { images, context } from "../../globals.js";
-// import Hitbox from "../../../lib/Hitbox.js";
-// import Player from "../Player.js";
-// import Animation from "../../../lib/Animation.js";
-
-// export default class Chicken extends BotEntity{
-//     static WIDTH = 16;
-//     static HEIGHT = 16;
-//     static SPRITE_WIDTH = 32
-//     static SPRITE_LENGTH = 32
-//     static INVULNERABLE_DURATION = 1.5;
-// 	static INVULNERABLE_FLASH_INTERVAL = 0.1;
-// 	static MAX_SPEED = 100;
-// 	static MAX_HEALTH = 6;
-
-//     constructor(player){
-//         super();
-//         this.player = player
-//         this.isLifting = false;
-//         this.isCarried = false;
-
-//         this.sprites = Sprite.generateSpritesFromSpriteSheet(
-// 			images.get(ImageName.Chicken),
-// 			Chicken.SPRITE_WIDTH,
-// 			Chicken.SPRITE_LENGTH
-// 		);
-
-//         this.positionOffset = { x: 0, y: 0 };
-
-//         this.hitboxOffsets = new Hitbox(
-// 			10,
-// 			Chicken.HEIGHT - 3,
-// 			-6,
-// 			-Chicken.HEIGHT + 6
-// 		);
-
-// 		this.position.x = Room.LEFT_EDGE + 15;
-// 		this.position.y = (Room.CENTER_Y - Player.HEIGHT / 2) - 40;
-// 		this.dimensions.x = Chicken.WIDTH;
-// 		this.dimensions.y = Chicken.HEIGHT;
-// 		this.speed = Chicken.MAX_SPEED;
-// 		this.totalHealth = Chicken.MAX_HEALTH;
-// 		this.health = Chicken.MAX_HEALTH;
-// 		this.isInvulnerable = false;
-// 		this.alpha = 1;
-// 		this.invulnerabilityTimer = null;
-//         this.currentAnimation = new Animation([0], 1);
-// 		//this.stateMachine = this.initializeStateMachine();
-//     }
-
-//     render(){
-//         context.save();
-
-// 		context.globalAlpha = this.alpha;
-
-// 		super.render(this.positionOffset);
-
-// 		context.restore();
-//     }
-
-//     initializeLift(){
-        
-//     }
-
-//     receiveDamage(damage) {
-// 		this.health -= damage;
-// 		//sounds.play(SoundName.HitPlayer);
-// 	}
-// }
-
-
 import BotEntity from "../BotEntity.js";
 import Room from "../../objects/Room.js";
 import ImageName from "../../enums/ImageName.js";
@@ -86,6 +11,7 @@ import BotEntityStateName from "../../enums/BotEntityStateName.js";
 import BotEntityIdlingState from "../../states/bot/BotEntityIdlingState.js";
 import BotEntityWalkingState from "../../states/bot/BotEntityWalkingState.js";
 import Direction from "../../enums/Direction.js";
+import Timer from "../../../lib/Timer.js";
 import { getRandomPositiveInteger } from "../../../lib/Random.js";
 
 export default class Chicken extends BotEntity {
@@ -140,6 +66,9 @@ export default class Chicken extends BotEntity {
 		this.stateMachine = this.initializeStateMachine(animations);
 
         this.direction = this.getRandomDirection();
+
+		this.timer = new Timer();
+		this.isHeld = false;
     }
 
     getRandomDirection() {
@@ -153,8 +82,14 @@ export default class Chicken extends BotEntity {
 		if (Math.random() < 0.005) {
 			this.direction = this.getRandomDirection();
 		}
+
+		if(this.isHeld){
+            this.position.x = this.player.position.x;
+            this.position.y = this.player.position.y - 15;
+        }
 	
 		this.currentAnimation.update(dt);
+		this.timer.update(dt)
 	}
 
 	render() {
@@ -165,10 +100,6 @@ export default class Chicken extends BotEntity {
 		super.render(this.positionOffset);
 
 		context.restore();
-	}
-
-	initializeLift(){
-        
 	}
 	
     receiveDamage(damage) {
@@ -194,4 +125,22 @@ export default class Chicken extends BotEntity {
 
 		return stateMachine;
 	}
+
+	initializeLift(player){
+        this.updateHitBox = false;
+        this.hitbox.dimensions.x = 0;
+        this.hitbox.dimensions.y = 0;
+        this.isHeld = true;
+        this.player = player;
+        // this.timer.tween(this.position, {
+        //     x: player.position.x - 8, y: player.position.y - 22
+        // }, 0.3); 
+
+		this.stateMachine.change(BotEntityStateName.Idle, {});
+
+        // this.timer.addTask(() => {}, 0.3, 0.3, () => {
+        //     this.isBeingLifted = false;
+        //     this.isHeld = true;
+        // })
+    }
 }
