@@ -13,6 +13,8 @@ import BotEntityWalkingState from "../../states/bot/BotEntityWalkingState.js";
 import Direction from "../../enums/Direction.js";
 import Timer from "../../../lib/Timer.js";
 import { getRandomPositiveInteger } from "../../../lib/Random.js";
+import Skeleton from "../Enemies/Skeleton.js";
+import Slime from "../Enemies/Slime.js";
 
 export default class Chicken extends BotEntity {
     static WIDTH = 16;
@@ -102,11 +104,13 @@ export default class Chicken extends BotEntity {
 		context.restore();
 	}
 	
-    receiveDamage(damage) {
-        this.health -= damage;
-        if (this.health <= 0) {
-            this.isDead = true;
-        }
+    receiveDamage(damage, enemy) {
+		if(enemy instanceof Slime || enemy instanceof Skeleton){
+			this.health -= damage;
+			if (this.health <= 0) {
+				this.isDead = true;
+			}
+		}
     }
 
 	initializeStateMachine(animations) {

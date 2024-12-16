@@ -201,7 +201,7 @@ export default class Room {
 			}
 
 			if (!(entity instanceof Chicken) && entity.didCollideWithEntity(this.chicken.hitbox)) {
-				this.chicken.receiveDamage(entity.damage);
+				this.chicken.receiveDamage(entity.damage, entity);
 			}
 
 			if (
