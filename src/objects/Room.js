@@ -187,7 +187,7 @@ export default class Room {
 					}
 				}
 
-				if(object instanceof Chest || this.player.didCollideWithEntity(object.hitbox)){
+				if(object instanceof Chest && this.player.didCollideWithEntity(object.hitbox)){
 					this.player.checkForOpenChest(object);
 				}
 			});
