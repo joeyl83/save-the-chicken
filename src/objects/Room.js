@@ -18,6 +18,7 @@ import Skeleton from '../entities/Enemies/Skeleton.js';
 import Chest from './Chest.js';
 import Mushroom from './Mushroom.js';
 import Carrot from './Carrot.js';
+import ObjectName from '../enums/ObjectName.js';
 
 export default class Room {
 	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -404,11 +405,7 @@ export default class Room {
 				new Vector(Chest.WIDTH, Chest.HEIGHT),
 				new Vector(Room.CENTER_X, Room.CENTER_Y),
 				this, 
-				new Carrot(
-							new Vector(Carrot.WIDTH, Carrot.HEIGHT),
-							new Vector(0, 0),
-							this 
-						)
+				ObjectName.Carrot
 			)
 		);
 

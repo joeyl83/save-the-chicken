@@ -75,7 +75,7 @@ export default class Chest extends GameObject{
             // );
             let object;
 
-            if(this.objectName = ObjectName.Carrot){
+            if(this.objectName == ObjectName.Carrot){
                 object = new Carrot(
                     new Vector(Carrot.WIDTH, Carrot.HEIGHT),
                     new Vector(this.position.x, this.position.y - 20),
