@@ -1,25 +1,50 @@
+import Hitbox from "../../lib/Hitbox.js";
+import Sprite from "../../lib/Sprite.js";
+import Timer from "../../lib/Timer.js";
+import ImageName from "../enums/ImageName.js";
+import { context, DEBUG, images } from "../globals.js";
+import GameObject from "./GameObject.js";
+import Mushroom from "./Mushroom.js";
+
 export default class Carrot extends GameObject{
+	static WIDTH = 16;
+	static HEIGHT = 16;
+	
     constructor(dimensions, position, room){
         super(dimensions, position);
+		this.room = room;
 
 		this.isConsumable = true;
-		this.isSolid = false;
+		this.isSolid = true;
 		this.wasConsumed = false;
 
-		// this.sprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.Hearts),
-		// 	Heart.WIDTH,
-		// 	Heart.HEIGHT
-		// );
-		// this.currentFrame = Heart.FRAME;
-		this.room = room;
+		this.hitboxOffsets = new Hitbox(0, 0, 0, 0);
+		this.hitbox = new Hitbox(
+			this.position.x + this.hitboxOffsets.position.x,
+			this.position.y + this.hitboxOffsets.position.y,
+			this.dimensions.x + this.hitboxOffsets.dimensions.x,
+			this.dimensions.y + this.hitboxOffsets.dimensions.y
+		);
+
+		this.sprites = Sprite.generateSpritesFromSpriteSheet(
+			images.get(ImageName.Objects2),
+			Carrot.WIDTH,
+			Carrot.HEIGHT
+		);
+		this.currentFrame = 25;
+		this.timer = new Timer();
+
     }
 
-    render(){
-
+    update(dt){
+		super.update(dt);
     }
-    
-    update(){
-        
+
+    render(offset = { x: 0, y: 0}){
+        super.render(offset);
+		
+		if(DEBUG){
+			this.hitbox.render(context);
+		}
     }
 }
