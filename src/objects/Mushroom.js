@@ -4,6 +4,7 @@ import Timer from "../../lib/Timer.js";
 import ImageName from "../enums/ImageName.js";
 import { context, DEBUG, images } from "../globals.js";
 import GameObject from "./GameObject.js";
+import Player from "../entities/Player.js";
 
 export default class Mushroom extends GameObject{
 	static WIDTH = 16;
@@ -38,7 +39,7 @@ export default class Mushroom extends GameObject{
 
     update(dt){
 		super.update(dt);
-		this.checkHealth();
+		//this.checkHealth();
     }
 
     render(offset = { x: 0, y: 0}){
@@ -49,7 +50,10 @@ export default class Mushroom extends GameObject{
 		}
     }
 
-	checkHealth(){
-		
+	onConsume(consumer) {
+		if (consumer instanceof Player && !this.wasConsumed) {
+			super.onConsume(consumer);
+			this.room.player.damage += 1;
+		}
 	}
 }
