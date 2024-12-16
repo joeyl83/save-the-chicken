@@ -47,6 +47,12 @@
 			"path": "./assets/images/dungeon_object_sprites.png",
 			"width": 192,
 			"height": 256
+		},
+		{
+			"name": "objects2",
+			"path": "./assets/images/Outdoor_Decor_Free.png",
+			"width": 112,
+			"height": 192
 		}
 	],
 	"fonts": [

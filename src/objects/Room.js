@@ -16,6 +16,7 @@ import Chicken from '../entities/Animals/Chicken.js';
 import Slime from '../entities/Enemies/Slime.js';
 import Skeleton from '../entities/Enemies/Skeleton.js';
 import Chest from './Chest.js';
+import Mushroom from './Mushroom.js';
 //import Heart from './Heart.js';
 
 export default class Room {
@@ -405,7 +406,24 @@ export default class Room {
 				this, 
 				null
 			)
-		)
+		);
+
+		objects.push(
+			new Mushroom(
+				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
+				new Vector(Room.CENTER_X - 30, Room.CENTER_Y + 54),
+				this 
+			)
+		);
+
+		objects.push(
+			new Mushroom(
+				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
+				new Vector(Room.CENTER_X + 30, Room.CENTER_Y - 54),
+				this 
+			)
+		);
+
 
 		// objects.push(
 		// 	new Switch(

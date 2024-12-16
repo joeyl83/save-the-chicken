@@ -5,6 +5,9 @@ import Timer from "../../lib/Timer.js";
 import Animation from "../../lib/Animation.js";
 import GameObject from "./GameObject.js";
 import { images, debug, DEBUG, context } from "../globals.js";
+import Carrot from "./Carrot.js";
+import Vector from "../../lib/Vector.js";
+import Room from "./Room.js";
 
 export default class Chest extends GameObject{
     static WIDTH = 16;
@@ -62,6 +65,12 @@ export default class Chest extends GameObject{
 
     open(){
         this.isOpening = true;
+        let carrot = new Carrot(
+            new Vector(Carrot.WIDTH, Carrot.HEIGHT),
+            new Vector(Room.CENTER_X, Room.CENTER_Y - 25),
+            this 
+        );
+        this.room.objects.push(carrot);
     }
 
     // onCollision(entity){

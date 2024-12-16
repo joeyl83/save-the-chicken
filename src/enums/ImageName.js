@@ -15,7 +15,8 @@ const ImageName = {
 	Chicken: 'chicken',
 	Slime: 'slime',
 	Skeleton: 'skeleton',
-	Objects: 'objects'
+	Objects: 'objects',
+	Objects2: 'objects2'
 };
 
 export default ImageName;
