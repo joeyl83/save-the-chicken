@@ -412,7 +412,8 @@ export default class Room {
 			new Mushroom(
 				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
 				new Vector(Room.CENTER_X - 30, Room.CENTER_Y + 54),
-				this 
+				this,
+				this.player
 			)
 		);
 
@@ -420,7 +421,8 @@ export default class Room {
 			new Mushroom(
 				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
 				new Vector(Room.CENTER_X + 30, Room.CENTER_Y - 54),
-				this 
+				this,
+				this.player
 			)
 		);
 

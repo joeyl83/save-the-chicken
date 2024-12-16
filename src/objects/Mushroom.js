@@ -9,9 +9,10 @@ export default class Mushroom extends GameObject{
 	static WIDTH = 16;
 	static HEIGHT = 16;
 	
-    constructor(dimensions, position, room){
+    constructor(dimensions, position, room, player){
         super(dimensions, position);
 		this.room = room;
+		this.player = player;
 
 		this.isConsumable = true;
 		this.isSolid = true;
@@ -37,6 +38,7 @@ export default class Mushroom extends GameObject{
 
     update(dt){
 		super.update(dt);
+		this.checkHealth();
     }
 
     render(offset = { x: 0, y: 0}){
@@ -46,4 +48,8 @@ export default class Mushroom extends GameObject{
 			this.hitbox.render(context);
 		}
     }
+
+	checkHealth(){
+		
+	}
 }
