@@ -10,6 +10,7 @@ export default class PlayState extends State {
 	constructor(mapDefinitions) {
 		super();
 
+		this.mapDefinitions = mapDefinitions
 		this.player = new Player();
 		this.dungeon = new Dungeon(this.player, mapDefinitions);
 		//this.userInterface = new UserInterface(this.player);
@@ -17,7 +18,7 @@ export default class PlayState extends State {
 
 	enter(mapDefinition) {
 		this.player.reset();
-		//this.dungeon = new Dungeon(this.player, mapDefinition);
+		this.dungeon = new Dungeon(this.player, this.mapDefinitions);
 		//sounds.play(SoundName.Music);
 	}
 

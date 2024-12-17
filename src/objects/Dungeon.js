@@ -8,12 +8,14 @@ import {
 	context,
 	debug,
 	timer,
+	stateMachine
 } from '../globals.js';
 import Room from './Room.js';
 import Tile from './Tile.js';
 import Vector from '../../lib/Vector.js';
 import LevelMaker from '../services/LevelMaker.js';
 import Chicken from '../entities/Animals/Chicken.js';
+import GameStateName from '../enums/GameStateName.js';
 
 export default class Dungeon {
 	/**
@@ -49,12 +51,21 @@ export default class Dungeon {
 			//this.beginShifting(new Vector(CANVAS_WIDTH, 0))
 			let health = this.currentRoom.player.health;
 			this.currentRoomIndex++;
-			this.currentRoom = this.rooms[this.currentRoomIndex]
-			//this.currentRoom.player = this.player;
-			this.player.reset();
-			this.currentRoom.enter();
-			this.currentRoom.player.health = health;
-			//this.player.chicken = new Chicken(this.player);
+			
+			if(this.currentRoomIndex >= this.rooms.length){
+				stateMachine.change(GameStateName.Transition, {
+					fromState: this,
+					toState: stateMachine.states[GameStateName.Victory],
+				});
+			}
+			else{
+				this.currentRoom = this.rooms[this.currentRoomIndex]
+				//this.currentRoom.player = this.player;
+				this.player.reset();
+				this.currentRoom.enter();
+				this.currentRoom.player.health = health;
+				//this.player.chicken = new Chicken(this.player);
+			}
 		}
 		);
 
