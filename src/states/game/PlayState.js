@@ -2,7 +2,7 @@ import State from '../../../lib/State.js';
 import Player from '../../entities/Player.js';
 import GameStateName from '../../enums/GameStateName.js';
 import SoundName from '../../enums/SoundName.js';
-import {sounds, stateMachine, timer } from '../../globals.js';
+import {sounds, stateMachine, timer, score, setScore, context } from '../../globals.js';
 import Dungeon from '../../objects/Dungeon.js';
 import UserInterface from '../../services/UserInterface.js';
 
@@ -20,6 +20,10 @@ export default class PlayState extends State {
 		this.player.reset();
 		this.dungeon = new Dungeon(this.player, this.mapDefinitions);
 		sounds.play(SoundName.Music);
+		setScore(0)
+		timer.addTask(() => {
+			setScore(score + 1)
+		}, 1)
 	}
 
 	update(dt) {
@@ -37,6 +41,8 @@ export default class PlayState extends State {
 
 	render() {
 		this.dungeon.render();
-		//this.userInterface.render();
+		context.font = '10px Arial';
+		context.fillStyle = 'white';
+		context.fillText(`Time: ${score}`, 43, 10);
 	}
 }

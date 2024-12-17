@@ -16,14 +16,17 @@ import SoundName from "../../enums/SoundName.js";
 import ImageName from "./../../enums/ImageName.js"
 import Input from "../../../lib/Input.js";
 import GameStateName from "../../enums/GameStateName.js";
+import { loadHighScore } from "../../services/Saving.js";
 
 export default class TitleScreenState extends State {
 	constructor() {
 		super();
+		this.highScore = 0;
 	}
 
 	enter() {
 		sounds.play(SoundName.TitleMusic);
+		this.highScore = loadHighScore();
 	}
 
 	exit() {
@@ -67,6 +70,7 @@ export default class TitleScreenState extends State {
 			context.translate(x, y);
 			context.rotate(angle + Math.PI / 2);
 			context.fillText(char, 0, 0);
+			
 			context.restore();
 		}
 	
@@ -75,6 +79,16 @@ export default class TitleScreenState extends State {
 			'press enter to begin',
 			CANVAS_WIDTH / 2,
 			CANVAS_HEIGHT - 30
+		);
+
+		// Render high score in the top-right corner
+		const highScoreText = `High Score: ${this.highScore}`;
+		context.font = '14px Arial';
+		context.textAlign = 'right'; // Align text to the right
+		context.fillText(
+			highScoreText,
+			CANVAS_WIDTH - 20, // 10px padding from the right edge
+			10 // 20px from the top
 		);
 	}
 }

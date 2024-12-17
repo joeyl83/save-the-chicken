@@ -43,6 +43,11 @@ export const timer = new Timer();
 export const input = new Input(canvas);
 export const sounds = new Sounds();
 export const debug = new Debug();
+export let score = 0;
+
+export function setScore(newScore){
+	score = newScore;
+}
 
 
 images.load(assetDefinition.images);
