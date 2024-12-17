@@ -12,6 +12,7 @@ import {
 import Room from './Room.js';
 import Tile from './Tile.js';
 import Vector from '../../lib/Vector.js';
+import LevelMaker from '../services/LevelMaker.js';
 
 export default class Dungeon {
 	/**
@@ -21,16 +22,20 @@ export default class Dungeon {
 	 *
 	 * @param {Player} player
 	 */
-	constructor(player, mapDefinition) {
+	constructor(player, mapDefinitions) {
 		this.player = player;
 
-		this.mapDefinition = mapDefinition
+		this.mapDefinitions = mapDefinitions
 
 		// Current room the player is in.
-		this.currentRoom = new Room(player, mapDefinition);
+		//this.currentRoom = new Room(player, mapDefinitions[0]);
+
+		let rooms = this.initializeRooms(player, mapDefinitions);
+
+		this.currentRoom = rooms[2];
+		rooms[2].enter();
 
 		// Room we're moving the camera to during a shift and becomes active room afterwards.
-		//this.nextRoom = new Room(player, mapDefinition);
 		this.nextRoom = null;
 
         this.rooms = []
@@ -108,7 +113,7 @@ export default class Dungeon {
 	}
 
 	prepareRoomAndPlayerForShift(nextRoomPosition) {
-		this.nextRoom = new Room(this.player, this.mapDefinition, this.isShifting);
+		this.nextRoom = new Room(this.player, this.mapDefinitions[0], this.isShifting);
 
 		this.nextRoom.openDoors();
 		this.nextRoom.adjacentOffset.set(
@@ -220,5 +225,17 @@ export default class Dungeon {
 				Room.RENDER_OFFSET_Y + this.player.dimensions.y / 2;
 			this.player.direction = Direction.Down;
 		}
+	}
+
+	initializeRooms(player, mapDefinitions){
+		let rooms = [];
+
+		for(let i = 0; i < mapDefinitions.length; i++){
+			let room = new Room(player, mapDefinitions[i]);
+			LevelMaker.createLevel(room, i + 1)
+			rooms.push(room)
+		}
+
+		return rooms;
 	}
 }

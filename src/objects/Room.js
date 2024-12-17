@@ -67,14 +67,14 @@ export default class Room {
 		this.chicken = new Chicken(player);
 		this.player.chicken = this.chicken;
 		this.slimes = [];
-		for (let i = 0; i < 5; i++) {
-			this.slimes.push(new Slime(player));
-		}
+		// for (let i = 0; i < 5; i++) {
+		// 	this.slimes.push(new Slime(player));
+		// }
 
-		this.skeletons = [];
-		for (let i = 0; i < 5; i++) {
-			this.skeletons.push(new Skeleton(player));
-		}
+		// this.skeletons = [];
+		// for (let i = 0; i < 5; i++) {
+		// 	this.skeletons.push(new Skeleton(player));
+		// }
 
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
@@ -84,9 +84,9 @@ export default class Room {
 		);
 		//this.tiles = this.generateWallsAndFloors();
 		this.tiles = Room.generateTiles(mapDefinition, this.sprites);
-		this.entities = this.generateEntities();
+		this.entities = [];
 		// this.doorways = this.generateDoorways();
-		this.objects = this.generateObjects();
+		this.objects = [];
 		this.doorways = [];
 		this.renderQueue = this.buildRenderQueue();
 
@@ -94,6 +94,8 @@ export default class Room {
 		this.adjacentOffset = new Vector();
 
 		this.isShifting = isShifting;
+		this.entities.push(this.player);
+		this.entities.push(this.chicken)
 	}
 
 	update(dt) {
@@ -109,6 +111,10 @@ export default class Room {
 		this.renderQueue.forEach((elementToRender) => {
 			elementToRender.render(this.adjacentOffset);
 		});
+	}
+
+	enter() {
+		this.player.chicken = this.chicken;
 	}
 
 	static generateTiles(layerData, sprites) {
@@ -383,70 +389,16 @@ export default class Room {
 		// 	entities.push(EnemyFactory.createInstance(enemyType, sprites, this));
 		// }
 
-		entities.push(this.player);
-		entities.push(this.chicken);
-		for (let i = 0; i < 5; i++) {
-			entities.push(this.slimes[i]);
-		}
-		for (let i = 0; i < 5; i++) {
-			entities.push(this.skeletons[i]);
-		}
+		// entities.push(this.player);
+		// entities.push(this.chicken);
+		// for (let i = 0; i < 5; i++) {
+		// 	entities.push(this.slimes[i]);
+		// }
+		// for (let i = 0; i < 5; i++) {
+		// 	entities.push(this.skeletons[i]);
+		// }
 
 		return entities;
-	}
-
-	/**
-	 * @returns An array of objects for the player to interact with.
-	 */
-	generateObjects() {
-		const objects = [];
-
-		objects.push(
-			new Chest(
-				new Vector(Chest.WIDTH, Chest.HEIGHT),
-				new Vector(Room.CENTER_X, Room.CENTER_Y),
-				this, 
-				ObjectName.Carrot
-			)
-		);
-
-		objects.push(
-			new Mushroom(
-				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
-				new Vector(Room.CENTER_X - 30, Room.CENTER_Y + 54),
-				this,
-				this.player
-			)
-		);
-
-		objects.push(
-			new Mushroom(
-				new Vector(Mushroom.WIDTH, Mushroom.HEIGHT),
-				new Vector(Room.CENTER_X + 30, Room.CENTER_Y - 54),
-				this,
-				this.player
-			)
-		);
-
-		objects.push(
-			new Door(
-				new Vector(Door.WIDTH, Door.HEIGHT),
-				new Vector(Room.RIGHT_EDGE - 20, Room.CENTER_Y),
-				this
-			)
-		)
-
-		objects.push(
-			new Wall(
-				new Vector(Wall.WIDTH, Wall.HEIGHT),
-				new Vector(Room.CENTER_X, Room.TOP_EDGE + 20),
-				this
-			)
-		)
-
-
-
-		return objects;
 	}
 
 	/**

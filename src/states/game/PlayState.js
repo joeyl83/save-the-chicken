@@ -7,11 +7,11 @@ import Dungeon from '../../objects/Dungeon.js';
 import UserInterface from '../../services/UserInterface.js';
 
 export default class PlayState extends State {
-	constructor(mapDefinition) {
+	constructor(mapDefinitions) {
 		super();
 
 		this.player = new Player();
-		this.dungeon = new Dungeon(this.player, mapDefinition);
+		this.dungeon = new Dungeon(this.player, mapDefinitions);
 		//this.userInterface = new UserInterface(this.player);
 	}
 

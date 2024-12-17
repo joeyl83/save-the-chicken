@@ -47,15 +47,25 @@ images.load(imageDefinitions);
 fonts.load(fontDefinitions);
 sounds.load(soundDefinitions);
 
-const testMapDefinition =  await fetch('./config/level0.json').then((response) =>
+const level1mapDefinition = await fetch('./config/level-1-map.json').then((response) =>
 	response.json()
 );
+
+const level2mapDefinition = await fetch('./config/level-2-map.json').then((response) =>
+	response.json()
+);
+
+const level3mapDefinition = await fetch('./config/level-3-map.json').then((response) =>
+	response.json()
+);
+
+const levelMaps = [level1mapDefinition, level2mapDefinition, level3mapDefinition]
 
 // Add all the states to the state machine.
 stateMachine.add(GameStateName.Transition, new TransitionState());
 stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
-stateMachine.add(GameStateName.Play, new PlayState(testMapDefinition));
+stateMachine.add(GameStateName.Play, new PlayState(levelMaps));
 stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
 // stateMachine.add(GameStateName.Victory, new VictoryState());
 
