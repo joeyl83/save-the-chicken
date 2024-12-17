@@ -20,6 +20,7 @@ import Mushroom from './Mushroom.js';
 import Carrot from './Carrot.js';
 import ObjectName from '../enums/ObjectName.js';
 import Wall from './Wall.js';
+import BotEntity from '../entities/BotEntity.js';
 
 export default class Room {
 	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
@@ -453,6 +454,16 @@ export default class Room {
 		this.doorways.forEach((doorway) => {
 			doorway.close();
 		});
+	}
+
+	hasEnemies(){
+		let botCount = 0
+		this.entities.forEach((entity) => {
+			if(entity instanceof BotEntity){
+				botCount++
+			}
+		});
+		return botCount >= 2;
 	}
 
 	// spawnHeart(position){

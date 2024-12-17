@@ -93,7 +93,7 @@ export default class Door extends GameObject {
 	onCollision(collider) {
 		super.onCollision(collider);
 
-		if (!(collider instanceof Player)) {
+		if (!(collider instanceof Player) || this.room.hasEnemies()) {
 			return;
 		}
 
