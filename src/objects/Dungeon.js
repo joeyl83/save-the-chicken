@@ -13,6 +13,7 @@ import Room from './Room.js';
 import Tile from './Tile.js';
 import Vector from '../../lib/Vector.js';
 import LevelMaker from '../services/LevelMaker.js';
+import Chicken from '../entities/Animals/Chicken.js';
 
 export default class Dungeon {
 	/**
@@ -27,34 +28,34 @@ export default class Dungeon {
 
 		this.mapDefinitions = mapDefinitions
 
+		this.currentRoomIndex = 0;
+
 		// Current room the player is in.
 		//this.currentRoom = new Room(player, mapDefinitions[0]);
 
-		let rooms = this.initializeRooms(player, mapDefinitions);
+		this.rooms = this.initializeRooms(player, mapDefinitions);
 
-		this.currentRoom = rooms[2];
-		rooms[2].enter();
+		this.currentRoom = this.rooms[this.currentRoomIndex];
+		this.rooms[this.currentRoomIndex].enter();
 
 		// Room we're moving the camera to during a shift and becomes active room afterwards.
 		this.nextRoom = null;
-
-        this.rooms = []
 
 		// Use the camera values when shifting screens with translate().
 		this.camera = new Vector();
 		this.isShifting = false;
 
-		canvas.addEventListener(EventName.ShiftUp, () =>
-			this.beginShifting(new Vector(0, -CANVAS_HEIGHT))
-		);
-		canvas.addEventListener(EventName.ShiftDown, () =>
-			this.beginShifting(new Vector(0, CANVAS_HEIGHT))
-		);
-		canvas.addEventListener(EventName.ShiftLeft, () =>
-			this.beginShifting(new Vector(-CANVAS_WIDTH, 0))
-		);
-		canvas.addEventListener(EventName.ShiftRight, () =>
-			this.beginShifting(new Vector(CANVAS_WIDTH, 0))
+		canvas.addEventListener(EventName.ChangeRooms, () => {
+			//this.beginShifting(new Vector(CANVAS_WIDTH, 0))
+			let health = this.currentRoom.player.health;
+			this.currentRoomIndex++;
+			this.currentRoom = this.rooms[this.currentRoomIndex]
+			//this.currentRoom.player = this.player;
+			this.player.reset();
+			this.currentRoom.enter();
+			this.currentRoom.player.health = health;
+			//this.player.chicken = new Chicken(this.player);
+		}
 		);
 
 		debug.watch('Player', {
@@ -113,7 +114,9 @@ export default class Dungeon {
 	}
 
 	prepareRoomAndPlayerForShift(nextRoomPosition) {
-		this.nextRoom = new Room(this.player, this.mapDefinitions[0], this.isShifting);
+		//this.nextRoom = new Room(this.player, this.mapDefinitions[0], this.isShifting);
+		this.currentRoomIndex++;
+		this.nextRoom = this.rooms[this.currentRoomIndex]
 
 		this.nextRoom.openDoors();
 		this.nextRoom.adjacentOffset.set(

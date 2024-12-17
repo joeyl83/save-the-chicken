@@ -8,15 +8,13 @@ import SoundName from "../enums/SoundName.js";
 import ImageName from "../enums/ImageName.js";
 import Sprite from "../../lib/Sprite.js";
 import Hitbox from "../../lib/Hitbox.js";
+import Player from "../entities/Player.js";
 
 export default class Door extends GameObject {
 	static WIDTH = 16;
 	static HEIGHT = 32;
 
-	static SHIFT_UP = new Event(EventName.ShiftUp);
-	static SHIFT_DOWN = new Event(EventName.ShiftDown);
-	static SHIFT_LEFT = new Event(EventName.ShiftLeft);
-	static SHIFT_RIGHT = new Event(EventName.ShiftRight);
+	static CHANGE_ROOMS = new Event(EventName.ChangeRooms);
 
 	/**
 	 * One of four doors that appears on each side of a room.
@@ -95,10 +93,13 @@ export default class Door extends GameObject {
 	onCollision(collider) {
 		super.onCollision(collider);
 
-		if (!this.didPlayerCollide()) {
+		if (!(collider instanceof Player)) {
 			return;
 		}
-		canvas.dispatchEvent(Door.SHIFT_RIGHT);
+
+		if(collider.chicken.isHeld){
+			canvas.dispatchEvent(Door.CHANGE_ROOMS);
+		}
 	}
 
 	didPlayerCollide() {
@@ -106,8 +107,4 @@ export default class Door extends GameObject {
 			&& !this.room.isShifting
 			&& this.isOpen;
 	}
-
-	// triggerRoomChange(){
-	// 	canvas.dispatchEvent(Door.SHIFT_RIGHT)
-	// }
 }

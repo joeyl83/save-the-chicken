@@ -135,7 +135,7 @@ export default class Player extends GameEntity {
 	reset() {
 		this.position.x = Room.LEFT_EDGE + 15;
 		this.position.y = Room.CENTER_Y - Player.HEIGHT / 2;
-		this.health = Player.MAX_HEALTH;
+		//this.health = Player.MAX_HEALTH;
 		this.isDead = false;
 		this.isInvulnerable = false;
 		this.alpha = 1;
