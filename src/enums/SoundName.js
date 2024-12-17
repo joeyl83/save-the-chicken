@@ -3,9 +3,11 @@ const SoundName = {
 	HitEnemy: 'hit-enemy',
 	HitPlayer: 'hit-player',
 	Music: 'music',
-	Rain: 'rain',
+	PowerUp: 'powerup',
 	Sword: 'sword',
-	Shatter: 'shatter'
+	Shatter: 'shatter',
+	TitleMusic: 'title-music',
+	Chest: 'chest'
 };
 
 export default SoundName;

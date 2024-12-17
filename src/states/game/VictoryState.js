@@ -2,7 +2,8 @@ import Input from "../../../lib/Input.js";
 import State from "../../../lib/State.js";
 import GameStateName from "../../enums/GameStateName.js";
 import ImageName from "../../enums/ImageName.js";
-import { CANVAS_HEIGHT, CANVAS_WIDTH, context, images, input, stateMachine } from "../../globals.js";
+import { CANVAS_HEIGHT, CANVAS_WIDTH, context, images, input, stateMachine, sounds } from "../../globals.js";
+import SoundName from "../../enums/SoundName.js";
 
 export default class VictoryState extends State {
 	/**
@@ -14,7 +15,7 @@ export default class VictoryState extends State {
 	}
 
 	enter() {
-		// sounds.stop(SoundName.Music);
+		sounds.stop(SoundName.Music);
 
 	}
 

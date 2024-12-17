@@ -28,7 +28,7 @@ export default class PlayerSwordSwingingState extends State {
 	}
 
 	enter() {
-		//sounds.play(SoundName.Sword);d
+		sounds.play(SoundName.Sword);
 		this.player.positionOffset = { x: 0, y: 0 };
 		this.player.sprites = this.player.mainSprites;
 		this.player.currentAnimation = this.animation[this.player.direction];

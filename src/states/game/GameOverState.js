@@ -24,7 +24,7 @@ export default class GameOverState extends State {
 	}
 
 	enter() {
-		// sounds.stop(SoundName.Music);
+		sounds.stop(SoundName.Music);
 
 	}
 

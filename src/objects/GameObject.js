@@ -2,7 +2,8 @@ import Vector from "../../lib/Vector.js";
 import { getCollisionDirection } from "../../lib/CollisionHelpers.js";
 import Hitbox from "../../lib/Hitbox.js";
 import Direction from "../enums/Direction.js";
-import { context } from "../globals.js";
+import { context, sounds } from "../globals.js";
+import SoundName from "../enums/SoundName.js";
 
 export default class GameObject {
 	/**
@@ -59,6 +60,7 @@ export default class GameObject {
 
 	onConsume(consumer) {
 		this.wasConsumed = true;
+		sounds.play(SoundName.PowerUp)
 	}
 
 	onCollision(collider) {

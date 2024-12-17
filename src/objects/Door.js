@@ -99,6 +99,7 @@ export default class Door extends GameObject {
 
 		if(collider.chicken.isHeld){
 			canvas.dispatchEvent(Door.CHANGE_ROOMS);
+			sounds.play(SoundName.Door);
 		}
 	}
 

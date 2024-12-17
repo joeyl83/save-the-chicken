@@ -53,6 +53,18 @@
 			"path": "./assets/images/Outdoor_Decor_Free.png",
 			"width": 112,
 			"height": 192
+		},
+		{
+			"name": "gameover",
+			"path": "./assets/images/gameover.jpg",
+			"width": 612,
+			"height": 344
+		},
+		{
+			"name": "victory",
+			"path": "./assets/images/victory.jpg",
+			"width": 650,
+			"height": 426
 		}
 	],
 	"fonts": [
@@ -70,29 +82,35 @@
 		},
 		{
 			"name": "hit-enemy",
-			"path": "./assets/sounds/hit_enemy.wav",
+			"path": "./assets/sounds/entity-hit.mp3",
 			"size": 1,
 			"volume": 0.1
 		},
 		{
 			"name": "hit-player",
-			"path": "./assets/sounds/hit_player.wav",
+			"path": "./assets/sounds/entity-hit.mp3",
 			"size": 1,
 			"volume": 0.1
 		},
 		{
 			"name": "music",
-			"path": "./assets/sounds/music.mp3",
+			"path": "./assets/sounds/game-music.mp3",
 			"size": 1,
 			"volume": 0.1,
 			"loop": true
 		},
 		{
-			"name": "rain",
-			"path": "./assets/sounds/rain.mp3",
+			"name": "title-music",
+			"path": "./assets/sounds/title-music.mp3",
 			"size": 1,
-			"volume": 1,
+			"volume": 0.1,
 			"loop": true
+		},
+		{
+			"name": "powerup",
+			"path": "./assets/sounds/powerup.mp3",
+			"size": 1,
+			"volume": 1
 		},
 		{
 			"name": "sword",
@@ -101,9 +119,9 @@
 			"volume": 0.1
 		},
 		{
-			"name": "shatter",
-			"path": "./assets/sounds/shatter.wav",
-			"size": 5,
+			"name": "chest",
+			"path": "./assets/sounds/chest-sound.mp3",
+			"size": 1,
 			"volume": 0.1
 		}
 	]

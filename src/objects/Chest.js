@@ -4,12 +4,13 @@ import ImageName from "../enums/ImageName.js";
 import Timer from "../../lib/Timer.js";
 import Animation from "../../lib/Animation.js";
 import GameObject from "./GameObject.js";
-import { images, debug, DEBUG, context, timer } from "../globals.js";
+import { images, debug, DEBUG, context, timer, sounds } from "../globals.js";
 import Carrot from "./Carrot.js";
 import Vector from "../../lib/Vector.js";
 import Room from "./Room.js";
 import ObjectName from "../enums/ObjectName.js";
 import Mushroom from "./Mushroom.js";
+import SoundName from "../enums/SoundName.js";
 
 export default class Chest extends GameObject{
     static WIDTH = 16;
@@ -67,6 +68,7 @@ export default class Chest extends GameObject{
 
     open(){
         if(!this.isOpening && !this.isEmpty){
+            sounds.play(SoundName.Chest);
             this.isOpening = true;
             // let carrot = new Carrot(
             //     new Vector(Carrot.WIDTH, Carrot.HEIGHT),

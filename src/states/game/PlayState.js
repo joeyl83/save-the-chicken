@@ -19,7 +19,7 @@ export default class PlayState extends State {
 	enter(mapDefinition) {
 		this.player.reset();
 		this.dungeon = new Dungeon(this.player, this.mapDefinitions);
-		//sounds.play(SoundName.Music);
+		sounds.play(SoundName.Music);
 	}
 
 	update(dt) {

@@ -23,11 +23,11 @@ export default class TitleScreenState extends State {
 	}
 
 	enter() {
-		//sounds.play(SoundName.Rain);
+		sounds.play(SoundName.TitleMusic);
 	}
 
 	exit() {
-		//sounds.stop(SoundName.Rain);
+		sounds.stop(SoundName.TitleMusic);
 	}
 
 	update(dt) {

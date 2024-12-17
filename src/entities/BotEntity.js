@@ -1,5 +1,6 @@
 import GameEntity from "./GameEntity.js"
-import { timer } from "../globals.js";
+import { timer, sounds } from "../globals.js";
+import SoundName from "../enums/SoundName.js";
 
 export default class BotEntity extends GameEntity{
     constructor(){
@@ -18,7 +19,7 @@ export default class BotEntity extends GameEntity{
     receiveDamage(damage){
         if(!this.damageCooldown){
 			this.health -= damage;
-		//sounds.play(SoundName.HitEnemy);
+		sounds.play(SoundName.HitEnemy);
 		if (this.health <= 0) {
             this.isDead = true;
         }
