@@ -51,10 +51,6 @@ export default class GameObject {
 			const y = this.position.y + offset.y;
 
 			this.sprites[this.currentFrame].render(Math.floor(x), Math.floor(y));
-
-			// if (DEBUG && this.hitbox) {
-			// 	this.hitbox.render(context);
-			// }
 		}
 	}
 

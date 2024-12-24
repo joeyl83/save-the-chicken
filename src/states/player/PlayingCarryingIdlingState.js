@@ -72,11 +72,6 @@ export default class PlayerCarryingIdling extends State {
                     { x: this.player.chicken.position.x + 10 * multiplier }, 0.2);
             }
 
-			//this.player.chicken.canHurtEnemies = true;
-			//this.player.chicken.timer.addTask(() => {}, 0.2, 0.2, () => { this.player.chicken.canHurtEnemies = false});
-
-            //this.player.chicken.resetHitbox();
-
             this.player.changeState(PlayerStateName.Idle)
 			this.player.chicken.isHeld = false;
 			this.player.chicken.stateMachine.currentState.startTimer();

@@ -1,14 +1,9 @@
 import { getRandomPositiveInteger } from '../../../lib/Random.js';
 import StateMachine from '../../../lib/StateMachine.js';
 import EnemyStateName from '../../enums/EnemyStateName.js';
-import SoundName from '../../enums/SoundName.js';
-import { sounds, timer } from '../../globals.js';
 import Room from '../../objects/Room.js';
 import Tile from '../../objects/Tile.js';
-import BotEntityIdlingState from '../../states/bot/BotEntityIdlingState.js';
-import BotEntityWalkingState from '../../states/bot/BotEntityWalkingState.js';
 import GameEntity from '../GameEntity.js';
-import ProgressBar from '../../ui/ProgressBar.js';
 
 export default class Enemy extends GameEntity {
 	static WIDTH = 16;

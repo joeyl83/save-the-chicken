@@ -32,7 +32,6 @@ export default class Skeleton extends BotEntity {
             Skeleton.SPRITE_WIDTH,
             Skeleton.SPRITE_LENGTH
         );
-        //this.currentAnimation = new Animation([0], 1);
 
 		this.positionOffset = { x: 0, y: 0 };
 		this.hitboxOffsets = new Hitbox(

@@ -34,7 +34,6 @@ export default class Chicken extends BotEntity {
             Chicken.SPRITE_WIDTH,
             Chicken.SPRITE_LENGTH
         );
-        //this.currentAnimation = new Animation([0], 1);
 
 		this.positionOffset = { x: 0, y: 0 };
 		this.hitboxOffsets = new Hitbox(
@@ -78,7 +77,6 @@ export default class Chicken extends BotEntity {
     }
 
 	update(dt) {
-		//if (this.isDead) return;
 		super.update(dt)
 	
 		if (Math.random() < 0.005) {
@@ -136,15 +134,7 @@ export default class Chicken extends BotEntity {
         this.hitbox.dimensions.y = 0;
         this.isHeld = true;
         this.player = player;
-        // this.timer.tween(this.position, {
-        //     x: player.position.x - 8, y: player.position.y - 22
-        // }, 0.3); 
 
 		this.stateMachine.change(BotEntityStateName.Idle, {});
-
-        // this.timer.addTask(() => {}, 0.3, 0.3, () => {
-        //     this.isBeingLifted = false;
-        //     this.isHeld = true;
-        // })
     }
 }

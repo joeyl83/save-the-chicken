@@ -1,6 +1,6 @@
 import Animation from '../../../lib/Animation.js';
-import Input from '../../../../lib/Input.js';
-import State from '../../../../lib/State.js';
+import Input from '../../../lib/Input.js';
+import State from '../../../lib/State.js';
 import Player from '../../entities/Player.js';
 import Direction from '../../enums/Direction.js';
 import PlayerStateName from '../../enums/PlayerStateName.js';
@@ -95,9 +95,8 @@ export default class PlayerWalkingState extends State {
 	}
 
 	handleLift(){
-		if(this.player.canLift && input.isKeyPressed(Input.KEYS.ENTER) && this.player.pot != null){
+		if(this.player.canLift && input.isKeyPressed(Input.KEYS.ENTER)){
 			this.player.changeState(PlayerStateName.Lifting);
-			this.player.pot.initializeLift(this.player);
 		}
 	}
 

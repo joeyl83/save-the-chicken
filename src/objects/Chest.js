@@ -7,7 +7,6 @@ import GameObject from "./GameObject.js";
 import { images, debug, DEBUG, context, timer, sounds } from "../globals.js";
 import Carrot from "./Carrot.js";
 import Vector from "../../lib/Vector.js";
-import Room from "./Room.js";
 import ObjectName from "../enums/ObjectName.js";
 import Mushroom from "./Mushroom.js";
 import SoundName from "../enums/SoundName.js";
@@ -70,11 +69,6 @@ export default class Chest extends GameObject{
         if(!this.isOpening && !this.isEmpty){
             sounds.play(SoundName.Chest);
             this.isOpening = true;
-            // let carrot = new Carrot(
-            //     new Vector(Carrot.WIDTH, Carrot.HEIGHT),
-            //     new Vector(Room.CENTER_X, Room.CENTER_Y - 25),
-            //     this.room 
-            // );
             let object;
 
             if(this.objectName == ObjectName.Carrot){
@@ -96,10 +90,4 @@ export default class Chest extends GameObject{
             this.isEmpty = true;
         }
     }
-
-    // onCollision(entity){
-    //     super.onCollision(entity);
-
-        
-    // }
 }

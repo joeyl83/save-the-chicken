@@ -3,8 +3,6 @@ import State from "../../../lib/State.js";
 import Player from "../../entities/Player.js";
 import Direction from "../../enums/Direction.js";
 import PlayerStateName from "../../enums/PlayerStateName.js";
-import SoundName from "../../enums/SoundName.js";
-import { sounds } from "../../globals.js";
 
 export default class PlayerSwordSwingingState extends State {
 	/**
@@ -28,15 +26,11 @@ export default class PlayerSwordSwingingState extends State {
 	}
 
 	enter() {
-		//this.player.positionOffset = { x: -Player.WIDTH / 2, y: 0 };
 		this.player.sprites = this.player.liftingSprites;
-        this.player.pot.isHeld = false;
 		this.player.currentAnimation = this.animation[this.player.direction];
 	}
 
 	exit() {
-		//this.player.positionOffset = { x: 0, y: 0 };
-		//this.player.swordHitbox.set(0, 0, 0, 0);
 	}
 
 	update() {

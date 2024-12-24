@@ -1,6 +1,4 @@
 import EnemyType from "../enums/EnemyType.js";
-import Room from "../objects/Room.js";
-import Enemy from "../entities/Enemies/Enemy.js";
 import Skeleton from "../entities/Enemies/Skeleton.js";
 import Slime from "../entities/Enemies/Slime.js";
 

@@ -39,7 +39,6 @@ export default class Mushroom extends GameObject{
 
     update(dt){
 		super.update(dt);
-		//this.checkHealth();
     }
 
     render(offset = { x: 0, y: 0}){

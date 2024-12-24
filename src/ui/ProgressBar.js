@@ -1,4 +1,4 @@
-import { roundedRectangle } from '../../../lib/Drawing.js';
+import { roundedRectangle } from './../../lib/Drawing.js';
 import { context, timer } from "../globals.js";
 import Colour from "../enums/Colour.js";
 
@@ -18,11 +18,9 @@ export default class ProgressBar{
 		const healthBarHeight = 8; // Height of the bar
 		const healthBarX = this.x; // Position relative to Pokémon
 		const healthBarY = this.y; // Slightly below text
-		//const healthPercentage = this.pokemon.currentHealth / this.pokemon.maxHealth; // Fraction of health remaining
 
         // Draw background of health bar
 		context.fillStyle = Colour.Black;
-		//context.fillRect(healthBarX, healthBarY, healthBarWidth, healthBarHeight);
 
 		roundedRectangle(
 			context,

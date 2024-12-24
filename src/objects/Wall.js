@@ -1,15 +1,8 @@
 import Hitbox from "../../lib/Hitbox.js";
 import Sprite from "../../lib/Sprite.js";
 import ImageName from "../enums/ImageName.js";
-import Timer from "../../lib/Timer.js";
-import Animation from "../../lib/Animation.js";
 import GameObject from "./GameObject.js";
 import { images, debug, DEBUG, context, timer } from "../globals.js";
-import Carrot from "./Carrot.js";
-import Vector from "../../lib/Vector.js";
-import Room from "./Room.js";
-import ObjectName from "../enums/ObjectName.js";
-import Mushroom from "./Mushroom.js";
 
 export default class Wall extends GameObject{
     static WIDTH = 16;

@@ -1,6 +1,3 @@
-import Sprite from "../../lib/Sprite.js";
-import Vector from "../../lib/Vector.js";
-
 export default class Tile {
 	static TILE_SIZE = 16;
 	/**

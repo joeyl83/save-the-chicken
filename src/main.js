@@ -1,11 +1,11 @@
 /**
- * Game Name
+ * Game Name : Save the Chicken.
  *
- * Authors
+ * Authors: Joseph Lehman and Elsana Kanybek.
  *
- * Brief description
+ * Brief description: Read READ.ME.
  *
- * Asset sources
+ * Asset sources: Starter code from Vikram Singh. Game Programming Professor at John Abbott College.
  */
 
 import GameStateName from './enums/GameStateName.js';
@@ -67,7 +67,6 @@ stateMachine.add(GameStateName.GameOver, new GameOverState());
 stateMachine.add(GameStateName.Victory, new VictoryState());
 stateMachine.add(GameStateName.Play, new PlayState(levelMaps));
 stateMachine.add(GameStateName.TitleScreen, new TitleScreenState());
-// stateMachine.add(GameStateName.Victory, new VictoryState());
 
 
 stateMachine.change(GameStateName.TitleScreen);

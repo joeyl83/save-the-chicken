@@ -59,10 +59,6 @@ export default class Door extends GameObject {
 	}
 
 	render(offset) {
-		// this.sprites.forEach((sprite, index) => {
-		// 	//sprite.render(this.spriteLocations[index].x + offset.x, this.spriteLocations[index].y + offset.y);
-		// 	sprite.render(this.position.x, this.position.y)
-		// });
 		super.render(offset);
 
 		if(DEBUG){

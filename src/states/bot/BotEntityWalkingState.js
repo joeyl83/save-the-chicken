@@ -1,7 +1,6 @@
 import Animation from '../../../lib/Animation.js';
 import Enemy from '../../entities/Enemies/Enemy.js';
 import Direction from '../../enums/Direction.js';
-import EnemyStateName from '../../enums/EnemyStateName.js';
 import { timer } from '../../globals.js';
 import Room from '../../objects/Room.js';
 import BotEntityStateName from '../../enums/BotEntityStateName.js';

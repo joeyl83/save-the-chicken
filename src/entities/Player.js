@@ -15,7 +15,6 @@ import Room from '../objects/Room.js';
 import Direction from '../enums/Direction.js';
 import SoundName from '../enums/SoundName.js';
 import PlayerStateName from '../enums/PlayerStateName.js';
-import Chicken from './Animals/Chicken.js';
 import Skeleton from './Enemies/Skeleton.js';
 import Slime from './Enemies/Slime.js';
 import Timer from '../../lib/Timer.js';
@@ -52,16 +51,7 @@ export default class Player extends GameEntity {
 			Player.MAIN_SPRITE_WIDTH,
 			Player.MAIN_SPRITE_HEIGHT
 		);
-		// this.swordSwingingSprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.PlayerSword),
-		// 	Player.SWORD_SWINGING_SPRITE_WIDTH,
-		// 	Player.SWORD_SWINGING_SPRITE_HEIGHT
-		// );
-		// this.liftingSprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.PlayerLift),
-		// 	Player.LIFTING_SPRITE_WIDTH,
-		// 	Player.LIFTING_SPRITE_HEIGHT
-		// );
+
 		this.carryingSprites = Sprite.generateSpritesFromSpriteSheet(
 			images.get(ImageName.PlayerCarry),
 			Player.CARRYING_SPRITE_WIDTH,
@@ -98,8 +88,6 @@ export default class Player extends GameEntity {
 		this.dimensions.x = Player.WIDTH;
 		this.dimensions.y = Player.HEIGHT;
 		this.speed = Player.MAX_SPEED;
-		//this.totalHealth = Player.MAX_HEALTH;
-		//this.health = Player.MAX_HEALTH;
 		this.isInvulnerable = false;
 		this.alpha = 1;
 		this.invulnerabilityTimer = null;

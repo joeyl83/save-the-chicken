@@ -4,7 +4,6 @@ import GameStateName from '../../enums/GameStateName.js';
 import SoundName from '../../enums/SoundName.js';
 import {sounds, stateMachine, timer, score, setScore, context } from '../../globals.js';
 import Dungeon from '../../objects/Dungeon.js';
-import UserInterface from '../../services/UserInterface.js';
 
 export default class PlayState extends State {
 	constructor(mapDefinitions) {

@@ -1,30 +1,16 @@
-import {
-	getRandomPositiveInteger,
-	pickRandomElement,
-} from '../../lib/Random.js';
 import Sprite from '../../lib/Sprite.js';
 import Vector from '../../lib/Vector.js';
-import EnemyFactory from '../services/EnemyFactory.js';
 import Player from '../entities/Player.js';
 import Direction from '../enums/Direction.js';
-import EnemyType from '../enums/EnemyType.js';
 import ImageName from '../enums/ImageName.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, images } from '../globals.js';
 import Door from './Door.js';
 import Tile from './Tile.js';
 import Chicken from '../entities/Animals/Chicken.js';
-import Slime from '../entities/Enemies/Slime.js';
-import Skeleton from '../entities/Enemies/Skeleton.js';
 import Chest from './Chest.js';
-import Mushroom from './Mushroom.js';
-import Carrot from './Carrot.js';
-import ObjectName from '../enums/ObjectName.js';
-import Wall from './Wall.js';
 import BotEntity from '../entities/BotEntity.js';
 
 export default class Room {
-	// static WIDTH = CANVAS_WIDTH / Tile.TILE_SIZE - 2;
-	// static HEIGHT = Math.floor(CANVAS_HEIGHT / Tile.TILE_SIZE) - 2;
 	static WIDTH = 24;
 	static HEIGHT = 13;
 	static RENDER_OFFSET_X = (CANVAS_WIDTH - Room.WIDTH * Tile.TILE_SIZE) / 2;
@@ -68,14 +54,6 @@ export default class Room {
 		this.chicken = new Chicken(player);
 		this.player.chicken = this.chicken;
 		this.slimes = [];
-		// for (let i = 0; i < 5; i++) {
-		// 	this.slimes.push(new Slime(player));
-		// }
-
-		// this.skeletons = [];
-		// for (let i = 0; i < 5; i++) {
-		// 	this.skeletons.push(new Skeleton(player));
-		// }
 
 		this.dimensions = new Vector(Room.WIDTH, Room.HEIGHT);
 		this.sprites = Sprite.generateSpritesFromSpriteSheet(
@@ -83,10 +61,8 @@ export default class Room {
 			Tile.TILE_SIZE,
 			Tile.TILE_SIZE
 		);
-		//this.tiles = this.generateWallsAndFloors();
 		this.tiles = Room.generateTiles(mapDefinition, this.sprites);
 		this.entities = [];
-		// this.doorways = this.generateDoorways();
 		this.objects = [];
 		this.doorways = [];
 		this.renderQueue = this.buildRenderQueue();
@@ -227,24 +203,11 @@ export default class Room {
 
 	updateObjects(dt) {
 		this.objects.forEach((object) => {
-			// if(object instanceof Pot){
-			// 	if(((object.position.x <= Room.RENDER_OFFSET_X) || (object.position.y <= Room.RENDER_OFFSET_Y)
-			// 		|| (object.position.x >= Room.RIGHT_EDGE - Room.RENDER_OFFSET_X) ||
-			// 		(object.position.y >= Room.BOTTOM_EDGE - Room.RENDER_OFFSET_Y)) && 
-			// 		object.breakAnimation == null && !object.isHeld){
-			// 		object.break();
-			// 	}
-			// }
 			object.update(dt);
 		});
 	}
 
 	renderTiles() {
-		// this.tiles.forEach((tileRow) => {
-		// 	tileRow.forEach((tile) => {
-		// 		tile.render(this.adjacentOffset);
-		// 	});
-		// });
 
 		for (let y = 0; y < Room.HEIGHT; y++) {
 			for (let x = 0; x < Room.WIDTH; x++) {
@@ -374,31 +337,6 @@ export default class Room {
 	 */
 	generateEntities() {
 		const entities = new Array();
-		// const sprites = Sprite.generateSpritesFromSpriteSheet(
-		// 	images.get(ImageName.Enemies),
-		// 	Tile.TILE_SIZE,
-		// 	Tile.TILE_SIZE
-		// );
-
-		/**
-		 * Choose a random enemy type and fill the room with only that type.
-		 * This is more to make each room feel like a different room.
-		 */
-		// const enemyType = EnemyType[pickRandomElement(Object.keys(EnemyType))];
-
-		// for (let i = 0; i < 10; i++) {
-		// 	entities.push(EnemyFactory.createInstance(enemyType, sprites, this));
-		// }
-
-		// entities.push(this.player);
-		// entities.push(this.chicken);
-		// for (let i = 0; i < 5; i++) {
-		// 	entities.push(this.slimes[i]);
-		// }
-		// for (let i = 0; i < 5; i++) {
-		// 	entities.push(this.skeletons[i]);
-		// }
-
 		return entities;
 	}
 
@@ -408,22 +346,6 @@ export default class Room {
 	generateDoorways() {
 		const doorways = [];
 
-		// doorways.push(
-		// 	new Door(
-		// 		Door.getDimensionsFromDirection(Direction.Up),
-		// 		Door.getPositionFromDirection(Direction.Up),
-		// 		Direction.Up,
-		// 		this
-		// 	)
-		// );
-		// doorways.push(
-		// 	new Door(
-		// 		Door.getDimensionsFromDirection(Direction.Down),
-		// 		Door.getPositionFromDirection(Direction.Down),
-		// 		Direction.Down,
-		// 		this
-		// 	)
-		// );
 		doorways.push(
 			new Door(
 				Door.getDimensionsFromDirection(Direction.Left),
@@ -465,11 +387,4 @@ export default class Room {
 		});
 		return botCount >= 2;
 	}
-
-	// spawnHeart(position){
-	// 	let randomNumber = getRandomPositiveInteger(1, 3);
-	// 	if(Math.floor(randomNumber) === 1){
-	// 		this.objects.push(new Heart(new Vector(Heart.WIDTH, Heart.HEIGHT), position, this));
-	// 	}
-	// }
 }

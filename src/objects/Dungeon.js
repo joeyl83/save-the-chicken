@@ -32,9 +32,6 @@ export default class Dungeon {
 
 		this.currentRoomIndex = 0;
 
-		// Current room the player is in.
-		//this.currentRoom = new Room(player, mapDefinitions[0]);
-
 		this.rooms = this.initializeRooms(player, mapDefinitions);
 
 		this.currentRoom = this.rooms[this.currentRoomIndex];
@@ -48,7 +45,6 @@ export default class Dungeon {
 		this.isShifting = false;
 
 		canvas.addEventListener(EventName.ChangeRooms, () => {
-			//this.beginShifting(new Vector(CANVAS_WIDTH, 0))
 			let health = this.currentRoom.player.health;
 			this.currentRoomIndex++;
 			
@@ -60,11 +56,9 @@ export default class Dungeon {
 			}
 			else{
 				this.currentRoom = this.rooms[this.currentRoomIndex]
-				//this.currentRoom.player = this.player;
 				this.player.reset();
 				this.currentRoom.enter();
 				this.currentRoom.player.health = health;
-				//this.player.chicken = new Chicken(this.player);
 			}
 		}
 		);
@@ -125,7 +119,6 @@ export default class Dungeon {
 	}
 
 	prepareRoomAndPlayerForShift(nextRoomPosition) {
-		//this.nextRoom = new Room(this.player, this.mapDefinitions[0], this.isShifting);
 		this.currentRoomIndex++;
 		this.nextRoom = this.rooms[this.currentRoomIndex]
 

@@ -52,4 +52,4 @@ export function setScore(newScore){
 
 images.load(assetDefinition.images);
 
-export const DEBUG = true;
+export const DEBUG = false;
