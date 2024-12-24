@@ -34,8 +34,8 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 - All entities have health bars with color to display how much health is remaining.
 
 #### 🍄 **Power-ups**  
-- **Mushrooms**: Restore or increase the player’s health.  
-- **Carrots**: Found in treasure chests, boost the player’s strength to deal more damage.  
+- **Mushrooms**: Found in treasure chests, boost the player’s strength to deal more damage.
+- **Carrots**: Restore or increase the player’s health.
 
 #### 🏆 **Victory/Failure Conditions**  
 - **Victory**: Successfully reach the exit door while carrying the chicken.  
@@ -108,10 +108,7 @@ The player begins each level in a room with two doors: an entrance and an exit. 
 ### **Main Menu**  
 ![Main Menu](./assets/images/MainMenu.jpg)  
 
-- _Let’s Start_ the game.
-
-### **Game Map**  
-![Game Board](./assets/images/GameMap.jpg)  
+- _Let’s Start_ the game. 
 
 The GUI is clean and simple to keep the focus on gameplay.
 
