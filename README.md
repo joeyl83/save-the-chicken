@@ -1,7 +1,7 @@
 # 🐔 Save The Chicken
 
 > **This project was developed for the Game Programming course at John Abbott College.**  
->> By Elsana Kanybek and Joseph Lehman  
+>> By [Elsana Kanybek](https://github.com/elkanybek) and [Joseph Lehman](https://github.com/joeyl83) 
 
 
 ## ✒️ **Description**  
